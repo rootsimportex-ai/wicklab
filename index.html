@@ -321,6 +321,40 @@ body.practice #prHtfInfo[hidden]{display:none}
   .prSg{grid-template-columns:repeat(3,1fr)}
   #prLog{inset:8px 8px 8px 8px;padding:12px}
 }
+@media (orientation:landscape) and (max-height:520px){
+  #top{height:40px;gap:6px;overflow-x:auto;scrollbar-width:none;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))} #top::-webkit-scrollbar{display:none}
+  #top>*{flex-shrink:0}
+  .sym{font-size:16px} .tf{padding:4px 7px;font-size:11px} .prSess{padding:3px 8px;font-size:10.5px} .prSess b{font-size:10.5px} .prBtn{padding:4px 9px;font-size:11px}
+  #mainWrap{height:calc(100% - 40px)}
+  #tools{transform:scale(.72);transform-origin:top left;top:46px}
+  body.practice #mainWrap{margin-right:calc(268px + env(safe-area-inset-right,0px));height:calc(100% - 40px - var(--prb,44px) - 12px)}
+  body.practice.prMin #mainWrap{margin-right:0}
+  #prPanel{left:auto;right:max(6px,env(safe-area-inset-right,0px));top:44px;bottom:6px;width:256px;max-height:none;padding:6px 9px;border-radius:12px}
+  #prPanel.min{bottom:auto}
+  .prHead{font-size:13px}
+  #prSyms{margin:4px 0 2px} #prSyms button{font-size:10px;padding:3px 7px}
+  #prAcc{margin:4px 0} #prAcc b{font-size:12px} #prAcc small{font-size:8.5px}
+  .prRl{font-size:10.5px} .prRl .dots i{width:7px;height:7px}
+  .prRow{gap:4px} .prRow label{font-size:9.5px} #prPanel input{padding:2px 4px;font-size:11px}
+  #prRR{gap:4px;margin-top:4px} #prRR button{padding:3px;font-size:11.5px}
+  .prBS{gap:6px} .prBS button{padding:4px} .prBS button b{font-size:13px} .prBS button small{font-size:9px}
+  .prRisk{margin:3px 0;font-size:9.5px}
+  table.prT{font-size:10px;margin-top:6px} #prHist{margin-top:6px} .prHS{font-size:10.5px}
+  #prBar{left:max(6px,env(safe-area-inset-left,0px));right:calc(268px + env(safe-area-inset-right,0px));bottom:6px;transform:none;flex-wrap:nowrap;justify-content:flex-start;gap:5px;padding:4px 6px;border-radius:22px;overflow-x:auto;scrollbar-width:none}
+  body.prMin #prBar{right:6px}
+  #prBar .prRound{width:32px;height:32px;font-size:13px} #prBar .prRound.sm{width:28px;height:28px}
+  #prClock{order:0;flex-basis:auto;flex-shrink:0;font-size:10.5px;min-width:0;text-align:left} #prClock small{display:none}
+  #prBar .btn{padding:4px 8px;font-size:11px}
+  #prSpeeds{bottom:auto;top:44px;left:50%;transform:translateX(-50%);max-height:calc(100vh - 56px)}
+  #prLog{inset:6px}
+}
+#rotHint{display:none}
+@media (orientation:portrait) and (max-width:600px) and (pointer:coarse){
+  body:not(.rotOk) #rotHint{display:flex;position:fixed;inset:0;z-index:50;background:#f3ece0;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;font:15px var(--f-ui);color:var(--ink)}
+  #rotHint b{font:italic 600 26px var(--f-display)} #rotHint .ph{width:54px;height:90px;border:3px solid var(--ink);border-radius:10px;animation:rotph 2.4s ease-in-out infinite}
+  #rotHint button{margin-top:10px;font:13px var(--f-ui);color:var(--muted);text-decoration:underline}
+}
+@keyframes rotph{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 #undoBar{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:rgba(235,226,209,.98);color:var(--ink);padding:6px 8px 6px 16px;border-radius:22px;font-size:13px;z-index:16;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(59,48,30,.14)}
 #undoBar .btn{padding:5px 12px}
 
@@ -472,6 +506,7 @@ body.replay.reading #replay{bottom:auto;top:62px}
   <span id="prClock"></span><button class="btn" id="prSkip" title="Jump to the next London open">Skip to London</button>
   <button class="btn" id="prSpeedBtn" title="Rules, candle speed, spread, leverage, account"><span id="prSpeedLbl"></span> ⚙</button><button class="btn" id="prLogBtn" title="Every demo trade, with stats">Trade log</button><button class="btn" id="prExit">Exit practice</button></div>
 <div id="prSpeeds" hidden></div>
+<div id="rotHint"><div class="ph"></div><b>Turn your phone sideways</b><span>Wick Lab works best in landscape.</span><button id="rotOk">Stay in portrait</button></div>
 <div id="prLog" hidden><div id="prLogBody"></div></div>
 <div id="prPanel"><div class="prHead"><b>Demo account</b><button class="prX" id="prMin" title="Minimise">–</button></div>
   <div id="prSyms"></div>
@@ -2894,9 +2929,9 @@ async function startPractice(){
   if (DATA!==D){ DATA=null; setData(D); }
   PR.T=Math.max(prStartT(), Math.min(PRS.T||prStartT(), DATA.t[DATA.n-1]+60)); PR.tf=PRS.tf||60; PR.htf=PRS.htf|| (PR.tf>=60? PR.tf : 240); PR.ended = PR.T>=DATA.t[DATA.n-1]+60;
   PR.on=true; PR.k=-1; PR.disp=null; document.body.classList.add('practice'); main.read=null; main.hl=null;
-  if (innerWidth<820){ $('#prExit').textContent='Exit'; $('#prSkip').textContent='→ London'; $('#prLogBtn').textContent='Log'; }
+  if (innerWidth<820 || innerHeight<520){ $('#prExit').textContent='Exit'; $('#prSkip').textContent='→ London'; $('#prLogBtn').textContent='Log'; }
   if(!window._prbRO && window.ResizeObserver){ window._prbRO=new ResizeObserver(()=>{ document.documentElement.style.setProperty('--prb', $('#prBar').offsetHeight+'px'); }); window._prbRO.observe($('#prBar')); }
-  if (innerWidth<820 && !$('#prPanel').classList.contains('min')) $('#prMin').onclick();
+  if (innerWidth<820 && innerHeight>innerWidth && !$('#prPanel').classList.contains('min')) $('#prMin').onclick();
   $('#btnPractice').classList.add('on'); prRenderTfs(); prBuild('tf'); prPanel(); prPlay(false);
   PR.last=performance.now(); clearInterval(PR.timer); PR.timer=setInterval(prTick, 100);
   toast('Practice · '+nameOf(sym)+' · '+fmtUK(PR.T));
@@ -2925,6 +2960,9 @@ document.addEventListener('keydown',e=>{
   if (['n','p','c','s','j','x','k','i','o','b','arrowleft','arrowright'].includes(k)){ e.stopImmediatePropagation(); e.preventDefault(); }
 }, true);
 
+$('#rotOk').onclick=()=>{ document.body.classList.add('rotOk'); try{ sessionStorage.setItem('wicklab.rotOk','1'); }catch(e){} };
+try{ if (sessionStorage.getItem('wicklab.rotOk')) document.body.classList.add('rotOk'); }catch(e){}
+document.addEventListener('touchend', function lockL(){ document.removeEventListener('touchend', lockL); try{ if (screen.orientation && screen.orientation.lock && (matchMedia('(display-mode: standalone)').matches || document.fullscreenElement)) screen.orientation.lock('landscape').catch(()=>{}); }catch(e){} }, {once:true});
 window.WL = { get PR(){return PR;}, get R(){return RESULT;}, get D(){return DATA;}, openWick, closeReading, stepWick, agg, bigWicks, main, det, setHTF };
 </script>
 
