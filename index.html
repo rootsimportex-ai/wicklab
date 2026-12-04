@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<script>(function(){var B="37";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==B){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var B="39";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==B){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});}catch(e){}})();</script>
 <title>Wick Lab</title>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -306,6 +306,37 @@ body.practice #prHtfInfo[hidden]{display:none}
 .lnote{width:180px;background:transparent;border:1px solid transparent;border-radius:6px;padding:2px 5px;font:11.5px var(--f-ui)} .lnote:focus,.lnote:hover{border-color:var(--faint);background:var(--bg0)}
 .lsplit{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start} .lsplit table.ltab{width:auto}
 .lfoot{font:11px var(--f-ui);color:var(--muted);margin-top:12px}
+/* v37 trading panel */
+.prHead{gap:8px} #prEqS{flex:1;text-align:right;font:600 12px var(--f-num);font-style:normal;color:var(--ink2)} #prEqS i{font-style:normal;font-weight:500}
+#prSyms button{flex-shrink:0}
+@media (orientation:landscape) and (max-height:520px){ #prSyms{display:grid;grid-template-columns:repeat(3,1fr);gap:4px} #prSyms button{padding:4px 2px;text-align:center} }
+#prSyms button.ld{opacity:.6;animation:prPulse 1s ease-in-out infinite} @keyframes prPulse{50%{opacity:.3}}
+.prBS{margin:6px 0} .prBS button{min-height:48px;touch-action:manipulation}
+.prTk{display:grid;grid-template-columns:1.05fr 1fr;gap:6px;align-items:end}
+.prStep small{display:block;font:10px var(--f-ui);color:var(--muted);margin-bottom:2px}
+.prStep>div{display:flex;align-items:stretch;border:1px solid var(--faint);border-radius:9px;overflow:hidden;background:var(--bg0)}
+.prStep button{width:34px;font:600 16px var(--f-num);color:var(--ink2);background:var(--faint);touch-action:manipulation}
+#prPanel .prStep input{flex:1;min-width:0;border:0;border-radius:0;text-align:center;font:600 14px var(--f-num);padding:6px 2px;background:transparent}
+#prRR{margin-top:0} #prRR button{min-height:34px;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px;touch-action:manipulation} #prRR button small{font-size:9.5px}
+.prRisk{font:11px var(--f-ui);color:var(--ink2);margin:6px 0} .prRisk span{color:var(--muted)}
+.prP{border:1px solid var(--faint);border-radius:10px;padding:6px 8px;margin-top:6px;background:rgba(255,255,255,.35);cursor:pointer}
+.prP.cur{border-color:rgba(168,122,42,.45)} .prP.pend{opacity:.85;border-style:dashed}
+.prP .l1{display:flex;align-items:baseline;gap:5px;font:12px var(--f-ui)} .prP .l1 .nm{font-weight:600} .prP .pl{margin-left:auto;font:600 13px var(--f-num)}
+.prP .l2{font:10.5px var(--f-num);color:var(--muted);margin-top:2px}
+.prP .bt{display:flex;gap:6px;margin-top:5px} .prP .bt button{flex:1;padding:5px 0;border-radius:8px;background:var(--faint);font:600 11.5px var(--f-ui);touch-action:manipulation}
+.prP .bt button.cl{background:#3b3a36;color:var(--paper)}
+.prAll{width:100%;margin-top:6px;padding:6px;border-radius:8px;background:var(--faint);font:600 11.5px var(--f-ui)} .prAll.danger{background:#b5483d;color:#fff}
+#prMore{margin-top:8px;font:11px var(--f-ui)} #prMore summary{color:var(--muted);cursor:pointer;padding:2px 0}
+#prMore .prRow{grid-template-columns:1fr 1fr 1.4fr;margin-top:5px}
+#prAcc{margin-top:8px}
+body.practice:not(.prMin) #toast{left:calc((100% - 352px)/2);max-width:calc(100% - 380px)}
+@media (orientation:landscape) and (max-height:520px){ body.practice:not(.prMin) #toast{left:calc((100% - 270px)/2);max-width:calc(100% - 300px);top:46px;font-size:11.5px;padding:6px 12px} .prBS button{min-height:40px} }
+@media (max-width:820px) and (orientation:portrait){ body.practice #toast{left:50%;max-width:92vw} }
+#prPausedHint{display:none}
+body.practice.prPaused #prPausedHint{display:block;position:fixed;z-index:9;left:calc((100% - 352px)/2);top:104px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:#3b3a36;color:var(--paper);font:600 13px var(--f-ui);box-shadow:0 8px 20px rgba(59,48,30,.2)}
+body.practice.prPaused.prMin #prPausedHint{left:50%}
+@media (orientation:landscape) and (max-height:520px){ body.practice.prPaused #prPausedHint{left:calc((100% - 270px)/2);top:auto;bottom:62px;font-size:12px;padding:6px 14px} }
+@media (max-width:820px) and (orientation:portrait){ body.practice.prPaused #prPausedHint{left:50%;top:64px} }
 @media (max-width:820px){
   #top{gap:8px;overflow-x:auto;scrollbar-width:none} #top::-webkit-scrollbar{display:none}
   .sym{font-size:18px} .tfs{margin-left:0;flex-shrink:0} #top .icon,#top .prBtn{flex-shrink:0}
@@ -508,18 +539,19 @@ body.replay.reading #replay{bottom:auto;top:62px}
   <button class="btn" id="prSpeedBtn" title="Rules, candle speed, spread, leverage, account"><span id="prSpeedLbl"></span> ⚙</button><button class="btn" id="prLogBtn" title="Every demo trade, with stats">Trade log</button><button class="btn" id="prExit">Exit practice</button></div>
 <div id="prSpeeds" hidden></div>
 <div id="rotHint"><div class="ph"></div><b>Turn your phone sideways</b><span>Wick Lab works best in landscape.</span><button id="rotOk">Stay in portrait</button></div>
+<button id="prPausedHint" type="button">▶ Market paused · tap to run</button>
 <div id="prLog" hidden><div id="prLogBody"></div></div>
-<div id="prPanel"><div class="prHead"><b>Demo account</b><button class="prX" id="prMin" title="Minimise">–</button></div>
+<div id="prPanel"><div class="prHead"><b>Demo account</b><span id="prEqS"></span><button class="prX" id="prMin" title="Minimise">–</button></div>
   <div id="prSyms"></div>
-  <div id="prAcc"></div>
-  <div class="prOrder">
-    <div id="prRules"></div>
-    <div class="prRow"><label>Lots<input id="prLots" type="number" step="0.01" min="0.01" value="0.50"></label><label>SL pips<input id="prSL" type="number" step="0.5" min="0" placeholder="set"></label><label>TP pips<input id="prTP" type="number" step="0.5" min="0" placeholder="auto"></label><label title="Leave empty for market. A price makes a limit or stop order.">At price<input id="prAt" type="number" step="0.00001" placeholder="market"></label></div>
-    <div id="prRR"></div>
-    <div class="prRisk" id="prRisk"></div>
-    <div class="prBS"><button id="prSell"><small>SELL</small><b id="prSellPx">—</b></button><button id="prBuy"><small>BUY</small><b id="prBuyPx">—</b></button></div>
-  </div>
+  <div class="prBS"><button id="prSell"><small>SELL</small><b id="prSellPx">—</b></button><button id="prBuy"><small>BUY</small><b id="prBuyPx">—</b></button></div>
+  <div class="prTk"><div class="prStep"><small>Stop loss · pips</small><div><button id="prSLm" type="button">−</button><input id="prSL" type="number" inputmode="decimal" step="0.5" min="0"><button id="prSLp" type="button">+</button></div></div><div id="prRR"></div></div>
+  <div class="prRisk" id="prRisk"></div>
+  <div id="prRules"></div>
   <div id="prPos"></div>
+  <details id="prMore"><summary>Lots · target · pending order</summary>
+    <div class="prRow"><label>Lots<input id="prLots" type="number" step="0.01" min="0.01" value="0.50"></label><label>TP pips<input id="prTP" type="number" step="0.5" min="0" placeholder="auto"></label><label title="Leave empty to trade now. A price makes a limit or stop order.">Pending at price<input id="prAt" type="number" step="0.00001" placeholder="trade now"></label></div>
+  </details>
+  <div id="prAcc"></div>
   <div id="prHist"></div>
 </div>
 
@@ -919,6 +951,7 @@ class Chart{
       if (DRAW.tool==='hl'){ const d={type:'hl', p:pt.p}; DRAW.list.push(d); DRAW.sel=d; drawDone(); e.preventDefault(); return; }
       DRAW.temp = DRAW.tool==='pos' ? {type:'pos', t1:pt.t, t2:pt.t+20*this.bars.tf*60, entry:pt.p, sl:pt.p, tp:pt.p, lots:POS.lots}
                                     : {type:DRAW.tool, t1:pt.t, p1:pt.p, t2:pt.t, p2:pt.p}; this.drag={type:'draw', x0:x, y0:y, moved:false}; this.lensT=0; e.preventDefault(); this.draw(); return; }
+    if (PR.on && !DRAW.tool){ const ph=prHitLine(x,y); if (ph){ this.drag={type:'prline', h:ph, x0:x, y0:y, moved:false}; this.lensT=0; e.preventDefault(); return; } }
     const hit=this.hitDrawing(x,y);
     if (hit){ DRAW.sel=hit.d; this.lensT=0; this.drag={type: hit.handle!=null?'handle':'move', d:hit.d, handle:hit.handle, x0:x, y0:y, orig:{...hit.d}, i0:this.xi(x), moved:false}; drawSync(); e.preventDefault(); return; }
     if (DRAW.sel){ DRAW.sel=null; drawSync(); }
@@ -929,6 +962,7 @@ class Chart{
     if (this.drag){ const d=this.drag;
       if (Math.abs(x-d.x0)>4 || Math.abs(y-(d.y0||y))>4) d.moved=true;
       if (d.type==='pan' && d.moved){ this.lensT=0; this.right=d.right-(x-d.x0)/this.barW; }
+      else if (d.type==='prline'){ if (d.moved) prDragLine(d.h, this.yp(y)); }
       else if (d.type==='box'){ d.x1=x; d.y1=y; }
       else if (d.type==='vz'){ this.vz=Math.max(0.2,Math.min(8,d.vz*Math.exp((y-d.y)/150))); }
       else if (d.type==='draw'){ const pt=this.snapPt(x,y), T=DRAW.temp;
@@ -943,6 +977,7 @@ class Chart{
     if (inside){ this.mouse={x,y}; this.cv.style.cursor = DRAW.tool? 'crosshair' : (x<this.pw && this.hitDrawing(x,y)) ? 'move' : (this.mode==='box'?'crosshair':''); if (x<this.pw && y<this.ph && !DRAW.tool && !DRAW.sel){ this.lensT=1; this.fT=this.xi(x); if(this.focus==null) this.focus=this.fT; } else this.lensT=0; this.draw(); }
   }
   up(e){ const d=this.drag; if(!d) return; this.drag=null;
+    if (d.type==='prline'){ prDropLine(d.h, d.moved); this.draw(); return; }
     if (d.type==='draw'){ const t=DRAW.temp; DRAW.temp=null; if (d.moved && !(t.type==='pos' && t.sl===t.entry)){ DRAW.list.push(t); DRAW.sel=t; } drawDone(); return; }
     if (d.type==='handle' || d.type==='move'){ if (d.moved) drawSave(); drawSync(); return; }
     if (d.type==='box' && d.moved){ this.opt.onBox && this.opt.onBox({ iA:this.xi(Math.min(d.x0,d.x1)), iB:this.xi(Math.max(d.x0,d.x1)), pA:this.yp(Math.max(d.y0,d.y1)), pB:this.yp(Math.min(d.y0,d.y1)) }); }
@@ -2524,6 +2559,8 @@ const PR_START = Date.UTC(2024,0,1)/1000;
 const PR_TFS = [1440,240,180,120,60,15,5,2,1];
 const PR_SPEED_DEF = {1440:600, 240:240, 180:180, 120:150, 60:120, 15:45, 5:30, 2:30, 1:30};   // real seconds per candle
 const PR_SPREAD_DEF = {EURUSD:1.0, GBPUSD:1.3, XAUUSD:3.0, USDJPY:1.2, AUDUSD:1.2, USDCAD:1.6};   // in pips (gold: 1 pip = $0.10)
+const PR_SL_DEF = {EURUSD:10, GBPUSD:12, XAUUSD:30, USDJPY:12, AUDUSD:8, USDCAD:10};
+const PR_SL_STEP = {XAUUSD:5};
 const PR_RULES_DEF = { on:true, perDay:10, nA:8, rrA:2.5, nB:2, rrB:5, lots:0.5, sessOnly:true };
 const PRD = {};          // loaded market data per pair
 let PRS = null;          // saved state
@@ -2532,7 +2569,7 @@ let PRT_mode = 'local';
 function prDefault(){ return { v:2, speeds:Object.assign({},PR_SPEED_DEF), opts:{ autoSkip:false, pauseAtOpen:true },
   T:0, tf:60, htf:240, sym:'EURUSD', rules:Object.assign({},PR_RULES_DEF),
   account:{ id:2, start:10000, balance:10000, lev:100, spreads:Object.assign({},PR_SPREAD_DEF), nextId:1, opened:0 },
-  pos:{}, days:{}, archive:[] }; }
+  pos:{}, days:{}, archive:[], slp:Object.assign({},PR_SL_DEF) }; }
 async function prLoad(){
   let s=null;
   try{ if (JR && JR.db){ const snap=await JR.db.doc('practice/main').get(); if (snap.exists) s=snap.data(); } }catch(e){ console.warn('practice load', e); }
@@ -2540,7 +2577,7 @@ async function prLoad(){
   const d=prDefault();
   if (s && s.v===2){
     PRS=Object.assign(d, s, { speeds:Object.assign(d.speeds, s.speeds||{}), opts:Object.assign(d.opts, s.opts||{}), rules:Object.assign(d.rules, s.rules||{}),
-      account:Object.assign(d.account, s.account||{}, { spreads:Object.assign({}, PR_SPREAD_DEF, (s.account||{}).spreads||{}) }), pos:s.pos||{}, days:s.days||{}, archive:s.archive||[] });
+      account:Object.assign(d.account, s.account||{}, { spreads:Object.assign({}, PR_SPREAD_DEF, (s.account||{}).spreads||{}) }), pos:s.pos||{}, days:s.days||{}, archive:s.archive||[], slp:Object.assign({}, PR_SL_DEF, s.slp||{}) });
   } else {
     PRS=d;
     if (s){   // version 1: $100 EURUSD-only account → archived, new account keeps the speeds and the clock
@@ -2658,9 +2695,9 @@ function prOverlays(){ const sym=DATA.symbol, st=prSt(), ov=[], bid=prBid(), dp=
   if (isFinite(bid)) ov.push({type:'hline', layer:'pr', p:bid, color:'rgba(59,58,54,.55)', dash:[2,3], width:1, label:'bid '+bid.toFixed(dp)});
   for (const p of st.positions){ const col=p.dir>0?'#3f8a5a':'#b5483d';
     ov.push({type:'hline', layer:'pr', p:p.entry, color:col, width:1.4, label:(p.dir>0?'BUY ':'SELL ')+p.lots.toFixed(2)+' @ '+p.entry.toFixed(dp)+'  '+fusd(pnlOf(sym,p,bid))});
-    if (p.sl) ov.push({type:'hline', layer:'pr', p:p.sl, color:'#b5483d', dash:[5,4], width:1.1, label:'SL'});
-    if (p.tp) ov.push({type:'hline', layer:'pr', p:p.tp, color:'#3f8a5a', dash:[5,4], width:1.1, label:'TP'+(p.rr?' 1:'+p.rr:'')}); }
-  for (const o of st.orders) ov.push({type:'hline', layer:'pr', p:o.price, color:'#a87a2a', dash:[3,3], width:1.1, label:(o.dir>0?'BUY ':'SELL ')+o.kind+' '+o.lots.toFixed(2)});
+    if (p.sl) ov.push({type:'hline', layer:'pr', p:p.sl, color:'#b5483d', dash:[5,4], width:PR.drag&&PR.drag.p===p&&PR.drag.which==='sl'?2.2:1.4, label:'SL '+fusd(prUsdClose(sym,p,p.sl))+' ⇅'});
+    if (p.tp) ov.push({type:'hline', layer:'pr', p:p.tp, color:'#3f8a5a', dash:[5,4], width:PR.drag&&PR.drag.p===p&&PR.drag.which==='tp'?2.2:1.4, label:'TP '+fusd(prUsdClose(sym,p,p.tp))+' ⇅'}); }
+  for (const o of st.orders) ov.push({type:'hline', layer:'pr', p:o.price, color:'#a87a2a', dash:[3,3], width:1.1, label:(o.dir>0?'BUY ':'SELL ')+o.kind+' '+o.lots.toFixed(2)+' ⇅'});
   return ov; }
 
 /* ---------- orders ---------- */
@@ -2679,12 +2716,13 @@ function prOpen(dir){
   const meta={ lots, slp, tpp, rr, cat, sess:sessAt(PR.T).s, placed:PR.T };
   if (at>0){ const kind = dir>0 ? (at<ref?'limit':'stop') : (at>ref?'limit':'stop');
     st.orders.push(Object.assign({id:PRS.account.nextId++, sym, dir, kind, price:at, t:PR.T}, meta)); if (R.on) prCount(cat, 1);
-    toast((dir>0?'Buy ':'Sell ')+kind+' placed at '+at.toFixed(decOf(sym))); prAfter(); return; }
+    toast((dir>0?'Buy ':'Sell ')+kind+' placed at '+at.toFixed(decOf(sym))); $('#prAt').value=''; PR.posKey=''; prAfter(); prRenderSyms(); return; }
   const need=marginOf(sym,lots,bid), free=prEquity()-prUsed();
   if (need>free) return toast('Not enough free margin: '+lots.toFixed(2)+' lots needs $'+need.toFixed(2)+', free $'+free.toFixed(2)+'. Raise balance or leverage in ⚙');
-  st.positions.push(prPos(sym, {id:PRS.account.nextId++, dir, entry:ref, t:PR.T, kind:'market'}, meta));
+  const np=prPos(sym, {id:PRS.account.nextId++, dir, entry:ref, t:PR.T, kind:'market'}, meta); st.positions.push(np);
   if (R.on) prCount(cat, 1); PRS.account.opened++;
-  prAfter();
+  toast((dir>0?'BUY ':'SELL ')+lots.toFixed(2)+' '+nameOf(sym)+' @ '+ref.toFixed(decOf(sym))+(np.sl?' · SL '+fusd(prUsdClose(sym,np,np.sl)):'')+(np.tp?' · TP '+fusd(prUsdClose(sym,np,np.tp)):''));
+  PR.posKey=''; prAfter(); prRenderSyms();
 }
 function prPos(sym, base, m){ const pip=pipOf(sym), e=base.entry;
   const p=Object.assign({}, base, { sym, lots:m.lots, rr:m.rr, cat:m.cat, slp:m.slp, sess:m.sess, placed:m.placed||base.t,
@@ -2727,7 +2765,7 @@ function prWalkAll(T0, T1){ for (const s of prLoaded()) prWalkSym(s, T0, T1);
   const used=prUsed(); if (used>0 && prEquity()/used < 0.5){ for (const s of prLoaded()){ const b=bidOf(s); for (const p of [...PRS.pos[s].positions]) prClose(s, p, p.dir>0? b : b+spreadOf(s), 'so'); } prSave(true); } }
 function prTick(){
   const now=performance.now(), dt=Math.min(0.5,(now-PR.last)/1000); PR.last=now;
-  if (!PR.playing || PR.busy) return;
+  if (!PR.playing || PR.busy || PR.drag) return;
   const rate=(PR.tf*60)/Math.max(1, PRS.speeds[PR.tf]||60);
   let T1=PR.T+dt*rate;
   const j=prMinute(PR.T);
@@ -2739,7 +2777,7 @@ function prTick(){
   if (s0!=='lon' && s0!=='ov' && sessAt(PR.T).s==='lon' && PRS.opts.pauseAtOpen && PRS.opts.autoSkip) prPlay(false);
   prBuild(); prPanel(true); prSave();
 }
-function prPlay(v){ PR.playing = v===undefined ? !PR.playing : v; PR.last=performance.now(); $('#prPlay').innerHTML = PR.playing ? '❚❚' : '▶'; $('#prPlay').title = PR.playing ? 'Pause (Space)' : 'Play (Space)'; if (!PR.playing) prSave(true); }
+function prPlay(v){ PR.playing = v===undefined ? !PR.playing : v; PR.last=performance.now(); document.body.classList.toggle('prPaused', !PR.playing); $('#prPlay').innerHTML = PR.playing ? '❚❚' : '▶'; $('#prPlay').title = PR.playing ? 'Pause (Space)' : 'Play (Space)'; if (!PR.playing) prSave(true); }
 function prStepCandle(){ if (PR.ended) return; const A=agg(PR.tf), k=floorIndex(A.t, bucket(PR.T,PR.tf)); const T1 = k+1<A.n ? A.t[k+1] : DATA.t[DATA.n-1]+60; prWalkAll(PR.T, T1); PR.T=T1; prBuild(); prPanel(); prSave(); }
 function prSkipLondon(){ const nx=nextLondonOpen(PR.T); prWalkAll(PR.T, nx); PR.T=nx; prPlay(false); prBuild(); prPanel(); prSave(true); toast('London open · '+fmtUK(PR.T)); }
 
@@ -2754,31 +2792,42 @@ async function prFetch(sym, quiet){
     const vparts=await Promise.all(years.map((y,q)=>fetchVol(sym,y,parts[q][0])));
     let N=0; parts.forEach(a=>N+=a[0]);
     const v=new Float32Array(N).fill(NaN); let hasV=false; { let kk=0; parts.forEach((a,q)=>{ if (vparts[q]){ v.set(vparts[q], kk); hasV=true; } kk+=a[0]; }); }
-    const t=new Float64Array(N),o=new Float64Array(N),h=new Float64Array(N),l=new Float64Array(N),c=new Float64Array(N); let k=0;
+    const t=new Float64Array(N),o=new Float32Array(N),h=new Float32Array(N),l=new Float32Array(N),c=new Float32Array(N); let k=0;
     for (const a of parts){ const n=a[0], sc=a[1]; let p=3, tm=a[2];
       for (let i=0;i<n;i++){ if(i) tm+=a[p+i-1]; t[k+i]=tm*60; } p+=n-1;
-      let op=a[p]; for (let i=0;i<n;i++){ if(i) op+=a[p+i]; o[k+i]=op/sc; } p+=n;
-      for (let i=0;i<n;i++) h[k+i]=o[k+i]+a[p+i]/sc; p+=n;
-      for (let i=0;i<n;i++) l[k+i]=o[k+i]-a[p+i]/sc; p+=n;
-      for (let i=0;i<n;i++) c[k+i]=o[k+i]+a[p+i]/sc; k+=n; }
+      let op=a[p]; const oo=new Float64Array(n); for (let i=0;i<n;i++){ if(i) op+=a[p+i]; oo[i]=op/sc; o[k+i]=oo[i]; } p+=n;
+      for (let i=0;i<n;i++) h[k+i]=oo[i]+a[p+i]/sc; p+=n;
+      for (let i=0;i<n;i++) l[k+i]=oo[i]-a[p+i]/sc; p+=n;
+      for (let i=0;i<n;i++) c[k+i]=oo[i]+a[p+i]/sc; k+=n; }
     PRD[sym]={symbol:sym, base:1, n:N, t,o,h,l,c, v: hasV? v : null, volFrom: years.filter((y,q)=>vparts[q]), bad:0, cache:{}, demo:false, source:'HistData M1, NY-close time (GMT+2/+3)'};
     return PRD[sym];
   } finally { if (!quiet) busy(false); }
 }
-function prEvict(keep){ for (const s of Object.keys(PRD)){ const st=PRS.pos[s]; if (s!==keep && !(st && (st.positions.length||st.orders.length))) delete PRD[s]; } }
+const PR_KEEP = 2;   // parsed markets kept in memory (plus any with open trades)
+let prRecent=[];
+function prEvict(keep){ prRecent=[keep].concat(prRecent.filter(x=>x!==keep)).slice(0,PR_KEEP);
+  for (const s of Object.keys(PRD)){ const st=PRS.pos[s]; if (!prRecent.includes(s) && !(st && (st.positions.length||st.orders.length))) delete PRD[s]; else if (s!==keep) PRD[s].cache={}; } }
+let prPrefetched=false;
+async function prPrefetch(){ if (prPrefetched) return; prPrefetched=true;   // warm the browser cache so switching pairs is quick
+  for (const s of PR_SYMS){ if (PRD[s]) continue; for (let y=Math.max(2023,INSTR[s].from); y<=BUILTIN[s].to; y++){ try{ await fetch('data/'+s+'_'+y+'.wasm'); }catch(e){} if (!PR.on) return; } } }
 async function prSwitch(sym){
-  if (!PR.on || PR.busy || (DATA && DATA.symbol===sym)) return;
+  if (!PR.on || (DATA && DATA.symbol===sym)) return;
+  if (PR.busy) return toast('Still loading '+nameOf(PR.busySym||'')+'…');
+  PR.busySym=sym;
   const was=PR.playing; prPlay(false); PR.busy=true;
+  prRenderSyms(sym);
   try{ const D=await prFetch(sym); prEvict(sym); DATA=null; setData(D); PRS.sym=sym;
-    PR.k=-1; PR.disp=null; main.read=null; main.hl=null; prRenderSyms(); prBuild('tf'); prPanel(); prSave(true); toast(nameOf(sym)+' · '+fmtUK(PR.T)); }
+    PR.k=-1; PR.disp=null; PR.posKey=''; PR.rrKey=''; main.read=null; main.hl=null; prSLload(); prRenderSyms(); prBuild('tf'); prPanel(); prSave(true); }
   catch(e){ toast('Could not load '+nameOf(sym)); console.error(e); }
   finally{ PR.busy=false; if (was) prPlay(true); }
 }
-function prRenderSyms(){ const el=$('#prSyms'); if (!el) return;
-  el.innerHTML=PR_SYMS.map(s=>{ const st=PRS.pos[s], n=st.positions.length+st.orders.length; return `<button data-psym="${s}" class="${DATA&&DATA.symbol===s?'on':''}">${esc(nameOf(s))}${n?`<i>${n}</i>`:''}</button>`; }).join('');
+function prRenderSyms(loading){ const el=$('#prSyms'); if (!el) return; const cur=loading||(DATA&&DATA.symbol);
+  el.innerHTML=PR_SYMS.map(s=>{ const st=PRS.pos[s], n=st.positions.length+st.orders.length; return `<button data-psym="${s}" class="${cur===s?'on':''}${loading===s?' ld':''}">${esc(nameOf(s))}${n?`<i>${n}</i>`:''}</button>`; }).join('');
   el.querySelectorAll('[data-psym]').forEach(b=> b.onclick=()=>prSwitch(b.dataset.psym)); }
 
 /* ---------- panels ---------- */
+function prSLload(){ const sym=DATA.symbol; $('#prSL').value = PRS.slp[sym] ?? PR_SL_DEF[sym] ?? 10; }
+function prSLset(v){ const sym=DATA.symbol; v=Math.max(0, Math.round(v*2)/2); PRS.slp[sym]=v; $('#prSL').value=v; prPanel(true); prSave(); }
 function prPanel(light){
   if (!PR.on) return; const sym=DATA.symbol, bid=prBid(), spr=prSpread(), dp=decOf(sym), acc=PRS.account, eq=prEquity(), used=prUsed(), R=PRS.rules;
   const se=sessAt(PR.T), el=$('#prSess');
@@ -2789,29 +2838,52 @@ function prPanel(light){
   $('#prClock').innerHTML = fmtUK(PR.T)+'<small>chart clock '+fmtHM(PR.T)+' (broker time, UK +2h)</small>';
   $('#prSpeedLbl').textContent = TFN[PR.tf]+' candle = '+fmtSec(PRS.speeds[PR.tf]);
   document.body.classList.toggle('prLive', se.s!=='off');
+  const fl=eq-acc.balance;
+  $('#prEqS').innerHTML = `$${eq.toFixed(2)}${Math.abs(fl)>=0.005?` <i class="${fl>=0?'pos':'neg'}">${fusd(fl)}</i>`:''}`;
   $('#prAcc').innerHTML = `<div><small>Balance</small><b>$${acc.balance.toFixed(2)}</b></div><div><small>Equity</small><b class="${eq>=acc.balance?'pos':'neg'}">$${eq.toFixed(2)}</b></div><div><small>Free margin</small><b>$${(eq-used).toFixed(2)}</b></div>`;
   $('#prSellPx').textContent = isFinite(bid)? bid.toFixed(dp) : '—'; $('#prBuyPx').textContent = isFinite(bid)? (bid+spr).toFixed(dp) : '—';
-  // rules + ticket
+  // ticket
   const lotsEl=$('#prLots'), tpEl=$('#prTP');
-  if (R.on){ if (document.activeElement!==lotsEl) lotsEl.value=R.lots.toFixed(2); lotsEl.readOnly=true; tpEl.readOnly=true;
-    const slp=+$('#prSL').value||0, rv=PR.rr==='A'?R.rrA:R.rrB; if (document.activeElement!==tpEl) tpEl.value = slp? String(Math.round(slp*rv*10)/10) : ''; }
+  if (R.on){ if (document.activeElement!==lotsEl) lotsEl.value=R.lots.toFixed(2); lotsEl.readOnly=true; tpEl.readOnly=true; }
   else { lotsEl.readOnly=false; tpEl.readOnly=false; }
   if (R.on){ const d0=prDay(), left=c=> c==='A'? R.nA-d0.A : R.nB-d0.B; if (left(PR.rr)<=0 && left(PR.rr==='A'?'B':'A')>0) PR.rr = PR.rr==='A'?'B':'A'; }
   const d=prDay(), dots=(n,cap)=>Array.from({length:cap},(x,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
-  $('#prRR').innerHTML = `<button data-rr="A" class="${PR.rr==='A'?'on':''}">1:${R.rrA}<small>${Math.max(0,R.nA-d.A)} left</small></button><button data-rr="B" class="${PR.rr==='B'?'on':''}">1:${R.rrB}<small>${Math.max(0,R.nB-d.B)} left</small></button>`;
-  $('#prRR').querySelectorAll('[data-rr]').forEach(b=> b.onclick=()=>{ PR.rr=b.dataset.rr; prPanel(true); });
+  const rrKey=[R.on,PR.rr,R.rrA,R.rrB,R.nA-d.A,R.nB-d.B].join('|');
+  if (rrKey!==PR.rrKey){ PR.rrKey=rrKey;   // rebuilt only when something changes, so taps never land on a vanishing button
+    $('#prRR').innerHTML = `<button type="button" data-rr="A" class="${PR.rr==='A'?'on':''}">1:${R.rrA}<small>${R.on? Math.max(0,R.nA-d.A)+' left':''}</small></button><button type="button" data-rr="B" class="${PR.rr==='B'?'on':''}">1:${R.rrB}<small>${R.on? Math.max(0,R.nB-d.B)+' left':''}</small></button>`;
+    $('#prRR').querySelectorAll('[data-rr]').forEach(b=> b.onclick=()=>{ PR.rr=b.dataset.rr; if (!R.on){ const sl=+$('#prSL').value||0; $('#prTP').value = sl? Math.round(sl*(PR.rr==='A'?R.rrA:R.rrB)*10)/10 : ''; } PR.rrKey=''; prPanel(true); }); }
+  const slp=+$('#prSL').value||0, rv=PR.rr==='A'?R.rrA:R.rrB;
+  if (R.on && document.activeElement!==tpEl) tpEl.value = slp? String(Math.round(slp*rv*10)/10) : '';
+  const tpp = R.on ? slp*rv : (+tpEl.value||0);
   const block = R.on ? prRuleCheck() : null;
-  $('#prRules').innerHTML = R.on ? `<div class="prRl"><b>Today ${d.n}/${R.perDay}</b><span class="dots">${dots(d.A,R.nA)}</span><span class="dots b">${dots(d.B,R.nB)}</span></div>`+(block?`<div class="prBlock">${esc(block)}</div>`:'') : `<div class="prRl off">Rules off (⚙ to turn on)</div>`;
-  $('#prSell').disabled = $('#prBuy').disabled = !!block;
-  const lots=Math.max(0.01,+lotsEl.value||0.01), slp=+$('#prSL').value||0, pipUsd=usdOf(sym,pipOf(sym),lots,bid||1);
-  $('#prRisk').innerHTML = `1 pip = $${pipUsd.toFixed(2)} · margin $${marginOf(sym,lots,bid||1).toFixed(2)}` + (slp? ` · risk <b>$${(slp*pipUsd).toFixed(2)}</b> (${(slp*pipUsd/acc.balance*100).toFixed(2)}%)` : '');
-  // positions on every pair
-  let rows=''; for (const s of PR_SYMS){ const st=PRS.pos[s], b=bidOf(s), d2=decOf(s);
-    rows += st.positions.map(p=>{ const v=isFinite(b)? pnlOf(s,p,b) : NaN; return `<tr><td class="${p.dir>0?'pos':'neg'}">${p.dir>0?'BUY':'SELL'}</td><td>${esc(nameOf(s))}</td><td>${p.entry.toFixed(d2)}</td><td>${p.rr?'1:'+p.rr:'—'}</td><td class="${v>=0?'pos':'neg'}">${isFinite(v)?fusd(v):'…'}</td><td><button class="prX" data-close="${s}:${p.id}" title="Close at market">✕</button></td></tr>`; }).join('')
-      + st.orders.map(o=>`<tr class="pend"><td>${o.dir>0?'BUY':'SELL'} ${o.kind}</td><td>${esc(nameOf(s))}</td><td>${o.price.toFixed(d2)}</td><td>${o.rr?'1:'+o.rr:'—'}</td><td>pending</td><td><button class="prX" data-cancel="${s}:${o.id}" title="Cancel">✕</button></td></tr>`).join(''); }
-  $('#prPos').innerHTML = rows ? `<table class="prT"><tr><th></th><th>Pair</th><th>Price</th><th>RR</th><th>P&amp;L</th><th></th></tr>${rows}</table>` : '<div class="prEmpty">No open trades</div>';
-  $('#prPos').querySelectorAll('[data-close]').forEach(b=> b.onclick=()=>{ const [s,id]=b.dataset.close.split(':'), p=PRS.pos[s].positions.find(x=>x.id==id); if(p){ const bb=bidOf(s); prClose(s, p, p.dir>0? bb : bb+spreadOf(s), 'manual'); prAfter(); prRenderSyms(); } });
-  $('#prPos').querySelectorAll('[data-cancel]').forEach(b=> b.onclick=()=>{ const [s,id]=b.dataset.cancel.split(':'), st=PRS.pos[s], o=st.orders.find(x=>x.id==id); if (o){ st.orders=st.orders.filter(x=>x!==o); if (o.cat && ukDay(o.placed)===ukDay(PR.T)) prCount(o.cat,-1); } prAfter(); prRenderSyms(); });
+  const rulesHtml = R.on ? `<div class="prRl"><b>Today ${d.n}/${R.perDay}</b><span class="dots">${dots(d.A,R.nA)}</span><span class="dots b">${dots(d.B,R.nB)}</span></div>`+(block?`<div class="prBlock">${esc(block)}</div>`:'') : `<div class="prRl off">Rules off (⚙ to turn on)</div>`;
+  if ($('#prRules').innerHTML!==rulesHtml) $('#prRules').innerHTML=rulesHtml;
+  $('#prSell').disabled = $('#prBuy').disabled = !!block || (R.on && !(slp>0));
+  const lots=Math.max(0.01,+lotsEl.value||0.01), pipUsd=usdOf(sym,pipOf(sym),lots,bid||1);
+  $('#prRisk').innerHTML = slp>0 ? `Risk <b class="neg">$${(slp*pipUsd).toFixed(2)}</b> <span>(${(slp*pipUsd/acc.balance*100).toFixed(2)}%)</span>`+(tpp>0?` → target <b class="pos">$${(tpp*pipUsd).toFixed(2)}</b> <span>${Math.round(tpp*10)/10}p</span>`:'')+` · ${lots.toFixed(2)} lot`
+    : `Set a stop loss to trade · ${lots.toFixed(2)} lot · 1 pip = $${pipUsd.toFixed(2)}`;
+  // open trades: rebuilt only when the list or its levels change; P&L updated in place every tick
+  const items=[]; for (const s of PR_SYMS){ const st=PRS.pos[s]; for (const p of st.positions) items.push({s,p,o:false}); for (const o of st.orders) items.push({s,p:o,o:true}); }
+  const posKey=items.map(x=>x.s+x.p.id+(x.o?'o'+x.p.price:'p'+x.p.sl+'/'+x.p.tp)).join(',')+'|'+sym;
+  const box=$('#prPos');
+  if (posKey!==PR.posKey){ PR.posKey=posKey;
+    box.innerHTML = items.length ? items.map(({s,p,o})=>{ const d2=decOf(s), side=`<b class="${p.dir>0?'pos':'neg'}">${p.dir>0?'BUY':'SELL'}${o?' '+p.kind:''}</b>`;
+        return `<div class="prP${s===sym?' cur':''}${o?' pend':''}" data-k="${s}:${p.id}"><div class="l1">${side} <span class="nm">${esc(nameOf(s))}</span> ${p.lots.toFixed(2)}<span class="pl" data-pl="${s}:${p.id}">${o?'pending':''}</span></div>
+          <div class="l2">${o?'at':'@'} ${(o?p.price:p.entry).toFixed(d2)} · SL ${o? (p.slp? p.slp+'p':'—') : (p.sl? p.sl.toFixed(d2):'—')} · TP ${o? (p.tpp? Math.round(p.tpp*10)/10+'p':'—') : (p.tp? p.tp.toFixed(d2):'—')}${p.rr?' · 1:'+p.rr:''}</div>
+          <div class="bt">${o? `<button type="button" data-cancel="${s}:${p.id}">Cancel</button>` : `<button type="button" data-be="${s}:${p.id}" title="Move stop to entry">Break-even</button><button type="button" class="cl" data-close="${s}:${p.id}">Close</button>`}</div></div>`; }).join('')
+        + (items.filter(x=>!x.o).length>1 ? `<button type="button" class="prAll" id="prCloseAll">Close all trades</button>` : '')
+      : '<div class="prEmpty">No open trades. Tap SELL or BUY. Drag the SL and TP lines on the chart to change them.</div>';
+    box.querySelectorAll('[data-close]').forEach(b=> b.onclick=e=>{ e.stopPropagation(); const [s,id]=b.dataset.close.split(':'), p=PRS.pos[s].positions.find(x=>x.id==id); if(p){ const bb=bidOf(s); prClose(s, p, p.dir>0? bb : bb+spreadOf(s), 'manual'); PR.posKey=''; prAfter(); prRenderSyms(); } });
+    box.querySelectorAll('[data-be]').forEach(b=> b.onclick=e=>{ e.stopPropagation(); const [s,id]=b.dataset.be.split(':'), p=PRS.pos[s].positions.find(x=>x.id==id); if(!p) return; const bb=bidOf(s), ex=p.dir>0? bb : bb+spreadOf(s);
+      if ((ex-p.entry)*p.dir<=0) return toast('Not in profit yet: break-even needs price beyond your entry');
+      p.sl=p.entry; toast('Stop moved to entry '+p.entry.toFixed(decOf(s))+' · no loss now'); PR.posKey=''; prAfter(); });
+    box.querySelectorAll('[data-cancel]').forEach(b=> b.onclick=e=>{ e.stopPropagation(); const [s,id]=b.dataset.cancel.split(':'), st=PRS.pos[s], o=st.orders.find(x=>x.id==id); if (o){ st.orders=st.orders.filter(x=>x!==o); if (o.cat && ukDay(o.placed)===ukDay(PR.T)) prCount(o.cat,-1); toast('Order cancelled'); } PR.posKey=''; prAfter(); prRenderSyms(); });
+    box.querySelectorAll('.prP').forEach(r=> r.onclick=()=>{ const s=r.dataset.k.split(':')[0]; if (s!==DATA.symbol) prSwitch(s); });
+    const ca=$('#prCloseAll'); if (ca) ca.onclick=()=>{ if (!ca.dataset.sure){ ca.dataset.sure=1; ca.textContent='Tap again to close all'; ca.classList.add('danger'); return; }
+      for (const s of prLoaded()){ const b=bidOf(s); for (const p of [...PRS.pos[s].positions]) prClose(s, p, p.dir>0? b : b+spreadOf(s), 'manual'); } PR.posKey=''; prAfter(); prRenderSyms(); };
+  }
+  for (const {s,p,o} of items){ if (o) continue; const b=bidOf(s), v=isFinite(b)? pnlOf(s,p,b) : NaN, el=box.querySelector(`[data-pl="${s}:${p.id}"]`);
+    if (el){ el.textContent=isFinite(v)? fusd(v) : '…'; el.className='pl '+(v>=0?'pos':'neg'); } }
   if (light) return;
   prRenderSyms();
   const H=PRT.filter(x=>x.acct===acc.id), wins=H.filter(x=>x.pnl>0).length, net=H.reduce((s,x)=>s+x.pnl,0), Rs=H.filter(x=>x.R!=null).reduce((s,x)=>s+x.R,0);
@@ -2819,6 +2891,22 @@ function prPanel(light){
     + H.slice(-6).reverse().map(x=>`<div class="prHR"><span class="${x.dir>0?'pos':'neg'}">${x.dir>0?'BUY':'SELL'} ${esc(nameOf(x.sym))}</span><span>${x.day.slice(5)} ${ukHM(x.t1)}</span><span>${x.why==='tp'?'target':x.why==='sl'?'stop':x.why==='so'?'stop-out':'closed'}</span><b class="${x.pnl>=0?'pos':'neg'}">${fusd(x.pnl)}</b></div>`).join('');
   $('#prLogOpen2').onclick=prLogOpen;
 }
+/* ---------- drag SL / TP / pending lines on the chart ---------- */
+function prHitLine(x,y){ if (!PR.on || !main.bars || x>main.pw || main.pmax==null) return null; const st=prSt(); let best=null;
+  const tol = matchMedia('(pointer:coarse)').matches ? 18 : 9;
+  const test=(lvl,obj,which)=>{ if (!lvl) return; const d=Math.abs(main.py(lvl)-y); if (d<=tol && (!best||d<best.d)) best={d,p:obj,which,orig:lvl}; };
+  for (const p of st.positions){ test(p.sl,p,'sl'); test(p.tp,p,'tp'); }
+  for (const o of st.orders) test(o.price,o,'price');
+  return best; }
+function prDragLine(h, price){ PR.drag=h; const dp=decOf(DATA.symbol); h.p[h.which]=+price.toFixed(dp); main.overlays=prOverlays(); main.draw(); }
+function prDropLine(h, moved){ const sym=DATA.symbol, p=h.p, dp=decOf(sym); PR.drag=null;
+  if (!moved){ toast('Drag this line up or down to move your '+(h.which==='sl'?'stop loss':h.which==='tp'?'target':'order')); main.overlays=prOverlays(); main.draw(); return; }
+  const bid=prBid(), ex=bid+(p.dir>0?0:prSpread()), v=p[h.which];
+  if (h.which==='price'){ toast('Order moved to '+v.toFixed(dp)); }
+  else { const bad = h.which==='sl' ? (v-ex)*p.dir>=0 : (v-ex)*p.dir<=0;
+    if (bad){ p[h.which]=h.orig; toast(h.which==='sl' ? 'A stop has to stay '+(p.dir>0?'below':'above')+' the current price' : 'A target has to stay '+(p.dir>0?'above':'below')+' the current price'); }
+    else toast((h.which==='sl'?'Stop loss ':'Target ')+v.toFixed(dp)+' · '+fusd(prUsdClose(sym,p,v))); }
+  PR.posKey=''; prAfter(); }
 const fmtSec = s => s>=60 ? Math.floor(s/60)+'m'+(s%60? ' '+(s%60)+'s':'') : s+'s';
 function prRenderTfs(){ const el=$('#prTfs'); el.innerHTML=''; PR_TFS.forEach(t=>{ const b=document.createElement('button'); b.className='tf'+(t===PR.tf?' on':''); b.textContent=TFN[t]; b.title=TFN[t]+' candle forms in '+fmtSec(PRS.speeds[t]); b.onclick=()=>{ PR.tf=t; if (t>=60) PR.htf=t; prRenderTfs(); prBuild('tf'); prPanel(); prSave(); }; el.appendChild(b); }); }
 function prSpeedsPanel(){ const p=$('#prSpeeds'); if (!p.hidden){ p.hidden=true; return; }
@@ -2930,11 +3018,13 @@ async function startPractice(){
   if (DATA!==D){ DATA=null; setData(D); }
   PR.T=Math.max(prStartT(), Math.min(PRS.T||prStartT(), DATA.t[DATA.n-1]+60)); PR.tf=PRS.tf||60; PR.htf=PRS.htf|| (PR.tf>=60? PR.tf : 240); PR.ended = PR.T>=DATA.t[DATA.n-1]+60;
   PR.on=true; PR.k=-1; PR.disp=null; document.body.classList.add('practice'); main.read=null; main.hl=null;
+  prEvict(sym); PR.posKey=''; PR.rrKey=''; prSLload(); setTimeout(prPrefetch, 4000);
   if (innerWidth<820 || innerHeight<520){ $('#prExit').textContent='Exit'; $('#prSkip').textContent='→ London'; $('#prLogBtn').textContent='Log'; }
   if(!window._prbRO && window.ResizeObserver){ window._prbRO=new ResizeObserver(()=>{ document.documentElement.style.setProperty('--prb', $('#prBar').offsetHeight+'px'); }); window._prbRO.observe($('#prBar')); }
   if (innerWidth<820 && innerHeight>innerWidth && !$('#prPanel').classList.contains('min')) $('#prMin').onclick();
   $('#btnPractice').classList.add('on'); prRenderTfs(); prBuild('tf'); prPanel(); prPlay(false);
   PR.last=performance.now(); clearInterval(PR.timer); PR.timer=setInterval(prTick, 100);
+  if (!PR.ended) prPlay(true);
   toast('Practice · '+nameOf(sym)+' · '+fmtUK(PR.T));
 }
 function stopPractice(){ if (!PR.on) return; prPlay(false); prSave(true); clearInterval(PR.timer); PR.on=false; document.body.classList.remove('practice','prLive','prMin');
@@ -2943,6 +3033,7 @@ function stopPractice(){ if (!PR.on) return; prPlay(false); prSave(true); clearI
   if (PR_TFS.includes(PR.tf) && PR.tf>=60) curHTF=PR.tf; renderTF(); loadMain(PR.T); }
 
 $('#btnPractice').onclick=()=>{ $('#btnPractice').blur(); startPractice(); };
+$('#prPausedHint').onclick=()=>{ if (!PR.ended) prPlay(true); };
 $('#prPlay').onclick=()=>{ $('#prPlay').blur(); if (PR.ended) return toast('End of data reached'); prPlay(); };
 $('#prStep').onclick=()=>{ $('#prStep').blur(); prStepCandle(); };
 $('#prSkip').onclick=()=>{ $('#prSkip').blur(); prSkipLondon(); };
@@ -2950,7 +3041,11 @@ $('#prSpeedBtn').onclick=()=>{ $('#prSpeedBtn').blur(); prSpeedsPanel(); };
 $('#prLogBtn').onclick=()=>{ $('#prLogBtn').blur(); if ($('#prLog').hidden) prLogOpen(); else $('#prLog').hidden=true; };
 $('#prExit').onclick=()=>{ $('#prExit').blur(); stopPractice(); };
 $('#prBuy').onclick=()=>prOpen(1); $('#prSell').onclick=()=>prOpen(-1);
-['#prLots','#prSL','#prTP'].forEach(s=> $(s).addEventListener('input',()=>prPanel(true)));
+['#prLots','#prTP'].forEach(s=> $(s).addEventListener('input',()=>prPanel(true)));
+$('#prSL').addEventListener('input',()=>{ const v=+$('#prSL').value; if (v>=0 && DATA) PRS.slp[DATA.symbol]=v; prPanel(true); prSave(); });
+const prStepOf = () => PR_SL_STEP[DATA.symbol]||1;
+$('#prSLm').onclick=()=>prSLset((+$('#prSL').value||0)-prStepOf());
+$('#prSLp').onclick=()=>prSLset((+$('#prSL').value||0)+prStepOf());
 $('#prMin').onclick=()=>{ const m=$('#prPanel').classList.toggle('min'); document.body.classList.toggle('prMin', m); $('#prMin').textContent= m? '+' : '–'; };
 document.addEventListener('keydown',e=>{
   if (!PR.on) return; if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
