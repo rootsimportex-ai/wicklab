@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<script>(function(){var B="39";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==B){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var B="41";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==B){var u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString());}}}).catch(function(){});}catch(e){}})();</script>
 <title>Wick Lab</title>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -337,6 +337,26 @@ body.practice.prPaused #prPausedHint{display:block;position:fixed;z-index:9;left
 body.practice.prPaused.prMin #prPausedHint{left:50%}
 @media (orientation:landscape) and (max-height:520px){ body.practice.prPaused #prPausedHint{left:calc((100% - 270px)/2);top:auto;bottom:62px;font-size:12px;padding:6px 14px} }
 @media (max-width:820px) and (orientation:portrait){ body.practice.prPaused #prPausedHint{left:50%;top:64px} }
+#prGate{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:rgba(168,122,42,.14);font:11.5px var(--f-ui);color:var(--ink2)}
+#prGate[hidden]{display:none} #prGate b{display:block;font-size:12.5px;color:#6f5016} #prGate span{display:block;margin-top:1px}
+#prGate button{margin-top:6px;width:100%;padding:7px;border-radius:8px;background:#a87a2a;color:#fff;font:600 12px var(--f-ui)}
+#prNx{display:flex;align-items:center;gap:3px;padding:2px 4px;border-radius:16px;background:var(--faint)} #prNx small{font:10px var(--f-ui);color:var(--muted);margin:0 3px}
+#prNx button{font:600 11px var(--f-num);padding:4px 7px;border-radius:12px;color:var(--ink2)} #prNx button:hover{background:var(--paper)}
+@media (orientation:landscape) and (max-height:520px){ #prNx{flex-shrink:0} #prNx button{padding:3px 5px;font-size:10px} }
+/* live */
+.prBtn.lv{border-color:#3f8a5a;color:#3f8a5a;margin-right:6px} .prBtn.lv.on{background:#3f8a5a;color:#fff}
+body.live #prPlay,body.live #prStep,body.live #prNx,body.live #prSkip,body.live #prSpeedBtn,body.live #prPausedHint,body.live #btnPractice{display:none!important}
+body:not(.live) #lvStatus{display:none} #lvStatus{font:600 11px var(--f-ui);padding:5px 10px;border-radius:14px;background:rgba(63,138,90,.15);color:#2f6b45;white-space:nowrap}
+#lvStatus::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#3f8a5a;margin-right:6px;vertical-align:1px;animation:prPulse 1.6s ease-in-out infinite}
+#lvStatus.bad{background:rgba(181,72,61,.12);color:#8a3b31} #lvStatus.bad::before{background:#b5483d}
+body.live:not(.prMin) #btnLive{display:inline-block}
+#lvKeyBox,#lvBlocked{position:fixed;inset:0;z-index:30;background:rgba(40,34,24,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+#lvKeyBox[hidden],#lvBlocked[hidden]{display:none}
+.lvCard{background:var(--paper);border-radius:16px;padding:18px 20px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(59,48,30,.25);font:14px var(--f-ui)}
+.lvCard h4{margin:0 0 6px;font:italic 600 22px var(--f-display)} .lvCard p{margin:6px 0;color:var(--ink2)} .lvHow{font-size:12.5px} .lvCard a{color:var(--accent)}
+#lvKeyIn{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--faint);background:var(--bg0);font:16px var(--f-num)}
+#lvKeyMsg{min-height:18px;font-size:12px;color:#8a3b31;margin-top:4px}
+body:not(.live) #lvChangeKey{display:none}
 @media (max-width:820px){
   #top{gap:8px;overflow-x:auto;scrollbar-width:none} #top::-webkit-scrollbar{display:none}
   .sym{font-size:18px} .tfs{margin-left:0;flex-shrink:0} #top .icon,#top .prBtn{flex-shrink:0}
@@ -480,7 +500,7 @@ body.replay.reading #replay{bottom:auto;top:62px}
     <div class="tfs" id="htfs"></div>
     <div class="tfs" id="prTfs"></div><div class="prSess" id="prSess"></div><div class="prSess htf" id="prHtfInfo" hidden></div>
     <div class="grow"></div>
-    <button class="prBtn" id="btnPractice" title="Practice: demo account on 6 markets, replays live from 1 Jan 2024, with your rules and trade log">Practice</button>
+    <button class="prBtn lv" id="btnLive" title="Live market: real prices now, live demo account">Live</button><button class="prBtn" id="btnPractice" title="Practice: demo account on 6 markets, replays live from 1 Jan 2024, with your rules and trade log">Practice</button>
     <button class="icon" id="btnJournal" title="Journal: your small / medium / large captures (J)" aria-label="Journal"><svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="2.5" width="12" height="13" rx="1.5"/><path d="M6 6h6M6 9h6M6 12h3"/></svg></button>
     <button class="icon" id="btnCall" title="Call candles one by one (C)" aria-label="Call">⚑</button>
     <button class="icon" id="btnStudy" title="Study the draw-back (S)" aria-label="Study">◎</button>
@@ -535,14 +555,22 @@ body.replay.reading #replay{bottom:auto;top:62px}
 
 <div id="posCard" hidden></div>
 <div id="prBar"><button class="prRound" id="prPlay" title="Play (Space)">▶</button><button class="prRound sm" id="prStep" title="Jump to the next candle (→ while paused)">▸|</button>
-  <span id="prClock"></span><button class="btn" id="prSkip" title="Jump to the next London open">Skip to London</button>
-  <button class="btn" id="prSpeedBtn" title="Rules, candle speed, spread, leverage, account"><span id="prSpeedLbl"></span> ⚙</button><button class="btn" id="prLogBtn" title="Every demo trade, with stats">Trade log</button><button class="btn" id="prExit">Exit practice</button></div>
+  <span id="prNx" title="Jump to the start of the next candle"><small>Next</small><button type="button" data-nx="1">1m</button><button type="button" data-nx="5">5m</button><button type="button" data-nx="15">15m</button><button type="button" data-nx="60">1H</button><button type="button" data-nx="240">4H</button></span>
+  <span id="lvStatus"></span><span id="prClock"></span><button class="btn" id="prSkip" title="Jump to the next London open">Skip to London</button>
+  <button class="btn" id="prSpeedBtn" title="Rules, candle speed, spread, leverage, account"><span id="prSpeedLbl"></span> ⚙</button><button class="btn" id="lvChangeKey" title="Change your Twelve Data key">Key</button><button class="btn" id="prLogBtn" title="Every demo trade, with stats">Trade log</button><button class="btn" id="prExit">Exit practice</button></div>
 <div id="prSpeeds" hidden></div>
 <div id="rotHint"><div class="ph"></div><b>Turn your phone sideways</b><span>Wick Lab works best in landscape.</span><button id="rotOk">Stay in portrait</button></div>
+<div id="lvKeyBox" hidden><div class="lvCard"><h4>Connect live prices</h4><p>Paste your Twelve Data API key. It stays in this browser only.</p>
+  <p class="lvHow">Find it at <a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener">twelvedata.com → API keys</a>, tap Reveal, then Copy.</p>
+  <input id="lvKeyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Your API key"><div id="lvKeyMsg"></div>
+  <div class="prBtns"><button class="btn" id="lvKeyNo" type="button">Cancel</button><span class="grow"></span><button class="btn pri" id="lvKeyOk" type="button">Connect</button></div></div></div>
+<div id="lvBlocked" hidden><div class="lvCard"><h4>Live prices open in the web version</h4><p>Claude's app can't reach live price feeds. Your live Wick Lab runs here, with no sign-in:</p>
+  <p><a href="https://rootsimportex-ai.github.io/wicklab/" target="_blank" rel="noopener">rootsimportex-ai.github.io/wicklab</a></p><div class="prBtns"><span class="grow"></span><button class="btn pri" type="button" onclick="this.closest('#lvBlocked').hidden=true">OK</button></div></div></div>
 <button id="prPausedHint" type="button">▶ Market paused · tap to run</button>
 <div id="prLog" hidden><div id="prLogBody"></div></div>
 <div id="prPanel"><div class="prHead"><b>Demo account</b><span id="prEqS"></span><button class="prX" id="prMin" title="Minimise">–</button></div>
   <div id="prSyms"></div>
+  <div id="prGate" hidden></div>
   <div class="prBS"><button id="prSell"><small>SELL</small><b id="prSellPx">—</b></button><button id="prBuy"><small>BUY</small><b id="prBuyPx">—</b></button></div>
   <div class="prTk"><div class="prStep"><small>Stop loss · pips</small><div><button id="prSLm" type="button">−</button><input id="prSL" type="number" inputmode="decimal" step="0.5" min="0"><button id="prSLp" type="button">+</button></div></div><div id="prRR"></div></div>
   <div class="prRisk" id="prRisk"></div>
@@ -2552,12 +2580,18 @@ jrInit();
    you stopped. Your money and risk rules are enforced on every order,
    and every closed trade goes into the demo trade log.
    ===================================================================== */
+window.addEventListener('error', e=>prErr(e.message+' @'+(e.lineno||'')));
+window.addEventListener('unhandledrejection', e=>prErr('promise: '+((e.reason&&e.reason.message)||e.reason)));
+function prErr(m){ try{ if (typeof PR==='undefined' || !PR.on) return; toast('Something went wrong: '+String(m).slice(0,90)); if (JR && JR.db){ JR.db.doc('debug/last').set({m:String(m).slice(0,500), at:Date.now(), ua:navigator.userAgent.slice(0,120)}).catch(()=>{}); } }catch(x){} }
+window.addEventListener('pagehide', ()=>{ try{ if (PR.on) prSave(true); }catch(e){} });
+document.addEventListener('visibilitychange', ()=>{ try{ if (document.hidden && PR.on) prSave(true); }catch(e){} });
+var PRK = {s:'wicklab.practice', t:'wicklab.demotrades', doc:'practice/main', col:'demotrades'};
 var PR = { on:false, T:0, tf:60, htf:240, playing:false, timer:null, last:0, disp:null, W0:0, k:-1, saveT:null, ended:false, rr:'A', busy:false };
 function practiceNow(){ return PR.on ? PR.T : Infinity; }
 const PR_SYMS = ['EURUSD','GBPUSD','XAUUSD','USDJPY','AUDUSD','USDCAD'];
 const PR_START = Date.UTC(2024,0,1)/1000;
 const PR_TFS = [1440,240,180,120,60,15,5,2,1];
-const PR_SPEED_DEF = {1440:600, 240:240, 180:180, 120:150, 60:120, 15:45, 5:30, 2:30, 1:30};   // real seconds per candle
+const PR_SPEED_DEF = {1440:86400, 240:14400, 180:10800, 120:7200, 60:3600, 15:900, 5:300, 2:120, 1:60};   // real seconds per candle: real market speed
 const PR_SPREAD_DEF = {EURUSD:1.0, GBPUSD:1.3, XAUUSD:3.0, USDJPY:1.2, AUDUSD:1.2, USDCAD:1.6};   // in pips (gold: 1 pip = $0.10)
 const PR_SL_DEF = {EURUSD:10, GBPUSD:12, XAUUSD:30, USDJPY:12, AUDUSD:8, USDCAD:10};
 const PR_SL_STEP = {XAUUSD:5};
@@ -2572,8 +2606,9 @@ function prDefault(){ return { v:2, speeds:Object.assign({},PR_SPEED_DEF), opts:
   pos:{}, days:{}, archive:[], slp:Object.assign({},PR_SL_DEF) }; }
 async function prLoad(){
   let s=null;
-  try{ if (JR && JR.db){ const snap=await JR.db.doc('practice/main').get(); if (snap.exists) s=snap.data(); } }catch(e){ console.warn('practice load', e); }
-  if (!s){ try{ s=JSON.parse(localStorage.getItem('wicklab.practice')||'null'); }catch(e){} }
+  try{ if (JR && JR.db){ const snap=await JR.db.doc(PRK.doc).get(); if (snap.exists) s=snap.data(); } }catch(e){ console.warn('practice load', e); }
+  if (!s){ try{ s=JSON.parse(localStorage.getItem(PRK.s)||'null'); }catch(e){} }
+  if (s) s=JSON.parse(JSON.stringify(s));   // saved data comes back read-only; work on a plain copy
   const d=prDefault();
   if (s && s.v===2){
     PRS=Object.assign(d, s, { speeds:Object.assign(d.speeds, s.speeds||{}), opts:Object.assign(d.opts, s.opts||{}), rules:Object.assign(d.rules, s.rules||{}),
@@ -2588,31 +2623,34 @@ async function prLoad(){
     }
   }
   for (const k of PR_SYMS) if (!PRS.pos[k]) PRS.pos[k]={positions:[], orders:[]};
+  if ((PRS.optsV||1)<3){ PRS.speeds=Object.assign({},PR_SPEED_DEF); PRS.opts.autoSkip=false; PRS.opts.pauseAtOpen=true; PRS.optsV=3;   // real-time market, one clock per pair
+    for (const k of PR_SYMS) if (!(PRS.pos[k].T>0)) PRS.pos[k].T = PRS.T||0; }
+  for (const k of PR_SYMS) if (!(PRS.pos[k].T>0)) PRS.pos[k].T = PRS.T||0;
 }
 function prSave(now){
-  if (!PRS) return; clearTimeout(PR.saveT);
-  const go=()=>{ if (PR.on){ PRS.T=PR.T; PRS.tf=PR.tf; PRS.htf=PR.htf; if (DATA) PRS.sym=DATA.symbol; }
-    try{ localStorage.setItem('wicklab.practice', JSON.stringify(PRS)); }catch(e){}
-    try{ if (JR && JR.db) JR.db.doc('practice/main').set(JSON.parse(JSON.stringify(PRS))).catch(e=>console.warn('practice save',e)); }catch(e){} };
-  if (now) go(); else PR.saveT=setTimeout(go, 4000);
+  if (!PRS) return; if (now){ clearTimeout(PR.saveT); }
+  const go=()=>{ if (PR.on){ PRS.T=PR.T; PRS.tf=PR.tf; PRS.htf=PR.htf; if (DATA){ PRS.sym=DATA.symbol; PRS.pos[DATA.symbol].T=PR.T; } PRS.wall=Date.now(); }
+    try{ localStorage.setItem(PRK.s, JSON.stringify(PRS)); }catch(e){}
+    try{ if (JR && JR.db) JR.db.doc(PRK.doc).set(JSON.parse(JSON.stringify(PRS))).catch(e=>console.warn('practice save',e)); }catch(e){} };
+  if (now){ PR.saveT=null; go(); } else if (!PR.saveT) PR.saveT=setTimeout(()=>{ PR.saveT=null; go(); }, 5000);   // save at most every 5s, even while the market runs
 }
 const prSt = (sym) => PRS.pos[sym||DATA.symbol];
 
 /* ---------- trade log storage ---------- */
 let prtUnsub=null;
 function prtLoad(){
-  try{ PRT=JSON.parse(localStorage.getItem('wicklab.demotrades')||'[]'); }catch(e){ PRT=[]; }
+  try{ PRT=JSON.parse(localStorage.getItem(PRK.t)||'[]'); }catch(e){ PRT=[]; }
   if (JR && JR.db && !prtUnsub){ PRT_mode='db';
-    try{ prtUnsub=JR.db.collection('demotrades').onSnapshot(snap=>{ PRT=snap.docs.map(d=>Object.assign({}, d.data(), {doc:d.id})).sort((a,b)=>a.t2-b.t2); if (PR.on) prPanel(); if (!$('#prLog').hidden) prLogRender(); }, e=>console.warn('trade log',e)); }catch(e){ console.warn(e); } }
+    try{ prtUnsub=JR.db.collection(PRK.col).onSnapshot(snap=>{ PRT=snap.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data())), {doc:d.id})).sort((a,b)=>a.t2-b.t2); if (PR.on) prPanel(); if (!$('#prLog').hidden) prLogRender(); }, e=>console.warn('trade log',e)); }catch(e){ console.warn(e); } }
 }
 function prtAdd(r){
   r.doc='a'+r.acct+'-'+r.id; PRT.push(r);
-  try{ localStorage.setItem('wicklab.demotrades', JSON.stringify(PRT.slice(-3000))); }catch(e){}
-  if (JR && JR.db){ const o=Object.assign({}, r); delete o.doc; JR.db.collection('demotrades').doc(r.doc).set(o).catch(e=>console.warn('trade save',e)); }
+  try{ localStorage.setItem(PRK.t, JSON.stringify(PRT.slice(-3000))); }catch(e){}
+  if (JR && JR.db){ const o=Object.assign({}, r); delete o.doc; JR.db.collection(PRK.col).doc(r.doc).set(o).catch(e=>console.warn('trade save',e)); }
 }
 function prtNote(r, note){ r.note=note;
-  try{ localStorage.setItem('wicklab.demotrades', JSON.stringify(PRT.slice(-3000))); }catch(e){}
-  if (JR && JR.db) JR.db.collection('demotrades').doc(r.doc).update({note}).catch(e=>console.warn('note save',e)); }
+  try{ localStorage.setItem(PRK.t, JSON.stringify(PRT.slice(-3000))); }catch(e){}
+  if (JR && JR.db) JR.db.collection(PRK.col).doc(r.doc).update({note}).catch(e=>console.warn('note save',e)); }
 
 /* ---------- time helpers (bar time = New York + 7h) ---------- */
 function dstFlags(day){ const dt=new Date(day*86400000), y=dt.getUTCFullYear();
@@ -2636,7 +2674,8 @@ function pathOf(D,j){ const o=D.o[j], h=D.h[j], l=D.l[j], c=D.c[j]; return c>=o 
 function priceAt(D,j,f){ const P=pathOf(D,j); if (f>=1) return P[3]; const x=f*3, s=Math.floor(x), r=x-s; return P[s]+(P[s+1]-P[s])*r; }
 function fracOf(D,T,j){ return Math.max(0, Math.min(1, (T-D.t[j])/60)); }
 function partialOf(D,j,f){ const P=pathOf(D,j); let hi=P[0], lo=P[0]; const cut=f*3; for (let s=1;s<=3;s++){ const p = s<=cut ? P[s] : (s-1<cut ? P[s-1]+(P[s]-P[s-1])*(cut-(s-1)) : null); if (p==null) break; if (p>hi) hi=p; if (p<lo) lo=p; } return {o:P[0], h:hi, l:lo, c:priceAt(D,j,f)}; }
-function bidOf(sym){ const D=PRD[sym]; if (!D) return NaN; const j=minOf(D,PR.T); return j<0? NaN : priceAt(D, j, fracOf(D,PR.T,j)); }
+const clockOf = sym => (PR.on && DATA && sym===DATA.symbol) ? PR.T : (PRS.pos[sym].T||PR.T);
+function bidOf(sym){ if (PR.live) return (typeof LIVE!=='undefined' && LIVE.q[sym]!=null) ? LIVE.q[sym] : NaN; const D=PRD[sym]; if (!D) return NaN; const T=clockOf(sym), j=minOf(D,T); return j<0? NaN : priceAt(D, j, fracOf(D,T,j)); }
 const prMinute = T => minOf(DATA,T);
 const prBid = () => bidOf(DATA.symbol);
 const spreadOf = sym => (PRS.account.spreads[sym]??1)*pipOf(sym);
@@ -2648,7 +2687,7 @@ function usdOf(sym, diff, lots, price){ const u=unitsOf(sym,lots); return /^USD/
 function pnlOf(sym, p, bid){ const exit = p.dir>0 ? bid : bid+spreadOf(sym); return usdOf(sym, (exit-p.entry)*p.dir, p.lots, exit); }
 function marginOf(sym, lots, price){ const u=unitsOf(sym,lots); return (/^USD/.test(sym) ? u : u*price)/PRS.account.lev; }
 const fusd = v => (v<0?'−$':'+$')+Math.abs(v).toFixed(2);
-const prLoaded = () => PR_SYMS.filter(s=>PRD[s]);
+const prLoaded = () => PR.live ? PR_SYMS.filter(s=>typeof LIVE!=='undefined' && LIVE.q[s]!=null) : PR_SYMS.filter(s=>PRD[s]);
 function prEquity(){ let e=PRS.account.balance; for (const s of prLoaded()){ const b=bidOf(s); if (isFinite(b)) for (const p of PRS.pos[s].positions) e+=pnlOf(s,p,b); } return e; }
 function prUsed(){ let m=0; for (const s of prLoaded()){ const b=bidOf(s); if (isFinite(b)) for (const p of PRS.pos[s].positions) m+=marginOf(s,p.lots,b); } return m; }
 
@@ -2737,7 +2776,7 @@ function prClose(sym, p, price, why){ const st=prSt(sym), pip=pipOf(sym); const 
     R: p.risk ? Math.round(pnl/p.risk*100)/100 : null, bal:PRS.account.balance, note:'' });
   toast(nameOf(sym)+' · '+(why==='tp'?'Target hit ':why==='sl'?'Stop hit ':why==='so'?'Stop-out ':'Closed ')+fusd(pnl)); }
 const prUsdClose = (sym,p,price) => usdOf(sym, (price-p.entry)*p.dir, p.lots, price);
-function prAfter(){ prSave(); prBuild(); prPanel(); }
+function prAfter(){ prSave(true); prBuild(); prPanel(); }
 
 /* ---------- the clock: walk each pair's price path, firing stops, targets and pending orders ---------- */
 function prWalkSym(sym, T0, T1){
@@ -2756,29 +2795,30 @@ function prWalkSym(sym, T0, T1){
         if (best.o){ const o=best.o; st.orders=st.orders.filter(x=>x!==o);
           st.positions.push(prPos(sym, {id:o.id, dir:o.dir, entry:o.price, t:D.t[j], kind:o.kind}, o)); PRS.account.opened++; toast(nameOf(sym)+' · '+(o.dir>0?'buy ':'sell ')+o.kind+' filled'); }
         else prClose(sym, best.p, best.lvl, best.why);
-        prSave();
+        prSave(true);
       }
     }
   }
 }
-function prWalkAll(T0, T1){ for (const s of prLoaded()) prWalkSym(s, T0, T1);
+function prWalkAll(T0, T1){ prWalkSym(DATA.symbol, T0, T1);   // other pairs stay frozen until you open them
   const used=prUsed(); if (used>0 && prEquity()/used < 0.5){ for (const s of prLoaded()){ const b=bidOf(s); for (const p of [...PRS.pos[s].positions]) prClose(s, p, p.dir>0? b : b+spreadOf(s), 'so'); } prSave(true); } }
 function prTick(){
   const now=performance.now(), dt=Math.min(0.5,(now-PR.last)/1000); PR.last=now;
-  if (!PR.playing || PR.busy || PR.drag) return;
+  if (PR.live || !PR.playing || PR.busy || PR.drag) return;
   const rate=(PR.tf*60)/Math.max(1, PRS.speeds[PR.tf]||60);
   let T1=PR.T+dt*rate;
   const j=prMinute(PR.T);
   if (j>=DATA.n-1 && T1>=DATA.t[DATA.n-1]+60){ T1=DATA.t[DATA.n-1]+60; PR.ended=true; prPlay(false); toast('End of data — you have reached the latest week'); }
   const jn=prMinute(T1); if (jn+1<DATA.n && T1>=DATA.t[jn]+60 && DATA.t[jn+1]-T1>120) T1=DATA.t[jn+1];   // skip closed market
-  const s0=sessAt(PR.T).s, s1=sessAt(T1);
-  if (PRS.opts.autoSkip && s1.s==='off'){ const nx=nextLondonOpen(T1); prWalkAll(PR.T, nx); PR.T=nx; if (PRS.opts.pauseAtOpen) prPlay(false); }
+  const s0=sessAt(PR.T).s, s1=sessAt(T1), lo=nextLondonOpen(PR.T);
+  if (PRS.opts.autoSkip && s1.s==='off'){ const nx=nextLondonOpen(T1); prWalkAll(PR.T, nx); PR.T=nx; if (PRS.opts.pauseAtOpen){ prPlay(false); toast('London is open · press ▶ when you are ready'); } }
+  else if (s0==='off' && T1>=lo && PRS.opts.pauseAtOpen){ prWalkAll(PR.T, lo); PR.T=lo; prPlay(false); toast('London is open · press ▶ when you are ready'); }
   else { prWalkAll(PR.T, T1); PR.T=T1; }
-  if (s0!=='lon' && s0!=='ov' && sessAt(PR.T).s==='lon' && PRS.opts.pauseAtOpen && PRS.opts.autoSkip) prPlay(false);
   prBuild(); prPanel(true); prSave();
 }
 function prPlay(v){ PR.playing = v===undefined ? !PR.playing : v; PR.last=performance.now(); document.body.classList.toggle('prPaused', !PR.playing); $('#prPlay').innerHTML = PR.playing ? '❚❚' : '▶'; $('#prPlay').title = PR.playing ? 'Pause (Space)' : 'Play (Space)'; if (!PR.playing) prSave(true); }
-function prStepCandle(){ if (PR.ended) return; const A=agg(PR.tf), k=floorIndex(A.t, bucket(PR.T,PR.tf)); const T1 = k+1<A.n ? A.t[k+1] : DATA.t[DATA.n-1]+60; prWalkAll(PR.T, T1); PR.T=T1; prBuild(); prPanel(); prSave(); }
+function prStepCandle(tf){ if (PR.ended) return; tf=tf||PR.tf; const A=agg(tf), k=floorIndex(A.t, bucket(PR.T,tf)); const T1 = k+1<A.n ? A.t[k+1] : DATA.t[DATA.n-1]+60;
+  prWalkAll(PR.T, T1); PR.T=T1; prBuild(); prPanel(); prSave(true); toast('Next '+TFN[tf]+' candle · '+fmtUK(PR.T)); }
 function prSkipLondon(){ const nx=nextLondonOpen(PR.T); prWalkAll(PR.T, nx); PR.T=nx; prPlay(false); prBuild(); prPanel(); prSave(true); toast('London open · '+fmtUK(PR.T)); }
 
 /* ---------- data per pair ---------- */
@@ -2811,15 +2851,17 @@ let prPrefetched=false;
 async function prPrefetch(){ if (prPrefetched) return; prPrefetched=true;   // warm the browser cache so switching pairs is quick
   for (const s of PR_SYMS){ if (PRD[s]) continue; for (let y=Math.max(2023,INSTR[s].from); y<=BUILTIN[s].to; y++){ try{ await fetch('data/'+s+'_'+y+'.wasm'); }catch(e){} if (!PR.on) return; } } }
 async function prSwitch(sym){
+  if (PR.live) return liveSwitch(sym);
   if (!PR.on || (DATA && DATA.symbol===sym)) return;
   if (PR.busy) return toast('Still loading '+nameOf(PR.busySym||'')+'…');
   PR.busySym=sym;
-  const was=PR.playing; prPlay(false); PR.busy=true;
+  prPlay(false); PRS.pos[DATA.symbol].T=PR.T; PR.busy=true;
   prRenderSyms(sym);
   try{ const D=await prFetch(sym); prEvict(sym); DATA=null; setData(D); PRS.sym=sym;
-    PR.k=-1; PR.disp=null; PR.posKey=''; PR.rrKey=''; main.read=null; main.hl=null; prSLload(); prRenderSyms(); prBuild('tf'); prPanel(); prSave(true); }
+    PR.T=Math.max(prStartT(), Math.min(PRS.pos[sym].T||PR.T, DATA.t[DATA.n-1]+60)); PR.ended = PR.T>=DATA.t[DATA.n-1]+60;
+    PR.k=-1; PR.disp=null; PR.posKey=''; PR.rrKey=''; main.read=null; main.hl=null; prSLload(); prRenderSyms(); prBuild('tf'); prPanel(); prSave(true); toast(nameOf(sym)+' · '+fmtUK(PR.T)+' · press ▶ to run'); }
   catch(e){ toast('Could not load '+nameOf(sym)); console.error(e); }
-  finally{ PR.busy=false; if (was) prPlay(true); }
+  finally{ PR.busy=false; }
 }
 function prRenderSyms(loading){ const el=$('#prSyms'); if (!el) return; const cur=loading||(DATA&&DATA.symbol);
   el.innerHTML=PR_SYMS.map(s=>{ const st=PRS.pos[s], n=st.positions.length+st.orders.length; return `<button data-psym="${s}" class="${cur===s?'on':''}${loading===s?' ld':''}">${esc(nameOf(s))}${n?`<i>${n}</i>`:''}</button>`; }).join('');
@@ -2858,6 +2900,12 @@ function prPanel(light){
   const block = R.on ? prRuleCheck() : null;
   const rulesHtml = R.on ? `<div class="prRl"><b>Today ${d.n}/${R.perDay}</b><span class="dots">${dots(d.A,R.nA)}</span><span class="dots b">${dots(d.B,R.nB)}</span></div>`+(block?`<div class="prBlock">${esc(block)}</div>`:'') : `<div class="prRl off">Rules off (⚙ to turn on)</div>`;
   if ($('#prRules').innerHTML!==rulesHtml) $('#prRules').innerHTML=rulesHtml;
+  // why BUY/SELL are locked, right above them, with the way out
+  const off = R.on && R.sessOnly && se.s==='off', full = R.on && d.n>=R.perDay;
+  const gate = (off||full) ? `<b>${off? 'London is closed' : 'Daily limit reached ('+R.perDay+' trades)'}</b><span>${off? 'Your rule: trade London and the overlap only. Opens in '+fmtDur(nextLondonOpen(PR.T)-PR.T)+'.' : 'Your rule: '+R.perDay+' trades a day. Next trade tomorrow.'}</span>${PR.live? '' : `<button type="button" id="prGateGo">${off? 'Jump to London open ▸' : 'Jump to next London open ▸'}</button>`}`
+    : (R.on && !(slp>0)) ? `<b>Set a stop loss</b><span>Use + to set your stop in pips, then tap SELL or BUY.</span>` : '';
+  const gk = (off?'o':full?'f':(R.on&&!(slp>0))?'s':'')+(off||full? fmtDur(nextLondonOpen(PR.T)-PR.T):'');
+  if (gk!==PR.gateKey){ PR.gateKey=gk; const g=$('#prGate'); g.innerHTML=gate; g.hidden=!gate; const go=$('#prGateGo'); if (go) go.onclick=()=>{ prSkipLondon(); }; }
   $('#prSell').disabled = $('#prBuy').disabled = !!block || (R.on && !(slp>0));
   const lots=Math.max(0.01,+lotsEl.value||0.01), pipUsd=usdOf(sym,pipOf(sym),lots,bid||1);
   $('#prRisk').innerHTML = slp>0 ? `Risk <b class="neg">$${(slp*pipUsd).toFixed(2)}</b> <span>(${(slp*pipUsd/acc.balance*100).toFixed(2)}%)</span>`+(tpp>0?` → target <b class="pos">$${(tpp*pipUsd).toFixed(2)}</b> <span>${Math.round(tpp*10)/10}p</span>`:'')+` · ${lots.toFixed(2)} lot`
@@ -2907,7 +2955,7 @@ function prDropLine(h, moved){ const sym=DATA.symbol, p=h.p, dp=decOf(sym); PR.d
     if (bad){ p[h.which]=h.orig; toast(h.which==='sl' ? 'A stop has to stay '+(p.dir>0?'below':'above')+' the current price' : 'A target has to stay '+(p.dir>0?'above':'below')+' the current price'); }
     else toast((h.which==='sl'?'Stop loss ':'Target ')+v.toFixed(dp)+' · '+fusd(prUsdClose(sym,p,v))); }
   PR.posKey=''; prAfter(); }
-const fmtSec = s => s>=60 ? Math.floor(s/60)+'m'+(s%60? ' '+(s%60)+'s':'') : s+'s';
+const fmtSec = s => s>=3600 ? Math.floor(s/3600)+'h'+(s%3600? ' '+Math.round(s%3600/60)+'m':'') : s>=60 ? Math.floor(s/60)+'m'+(s%60? ' '+(s%60)+'s':'') : s+'s';
 function prRenderTfs(){ const el=$('#prTfs'); el.innerHTML=''; PR_TFS.forEach(t=>{ const b=document.createElement('button'); b.className='tf'+(t===PR.tf?' on':''); b.textContent=TFN[t]; b.title=TFN[t]+' candle forms in '+fmtSec(PRS.speeds[t]); b.onclick=()=>{ PR.tf=t; if (t>=60) PR.htf=t; prRenderTfs(); prBuild('tf'); prPanel(); prSave(); }; el.appendChild(b); }); }
 function prSpeedsPanel(){ const p=$('#prSpeeds'); if (!p.hidden){ p.hidden=true; return; }
   const R=PRS.rules, A=PRS.account;
@@ -2941,7 +2989,7 @@ function prSpeedsPanel(){ const p=$('#prSpeeds'); if (!p.hidden){ p.hidden=true;
     const H=PRT.filter(x=>x.acct===A.id); PRS.archive.push({ id:A.id, start:A.start, end:A.balance, trades:H.length, closedAt:Date.now() });
     PRS.account=Object.assign(prDefault().account, { id:A.id+1, start:bal, balance:bal, lev:A.lev, spreads:A.spreads });
     PR_SYMS.forEach(s=>PRS.pos[s]={positions:[],orders:[]}); PRS.days={}; prEvict(DATA.symbol);
-    PR.T=prStartT(); PR.ended=false; p.hidden=true; prBuild('tf'); prPanel(); prSave(true); toast('New account: $'+bal+' · 1 Jan 2024'); };
+    PR.T=prStartT(); PR_SYMS.forEach(s=>PRS.pos[s].T=PR.T); PR.ended=false; p.hidden=true; prBuild('tf'); prPanel(); prSave(true); toast('New account: $'+bal+' · 1 Jan 2024'); };
 }
 const fmtClock = s => Math.floor(s/60)+':'+pad2(Math.round(s%60));
 function parseClock(v){ v=String(v).trim().toLowerCase(); let m;
@@ -3007,6 +3055,15 @@ function prLogCSV(H){
 }
 
 /* ---------- enter / leave ---------- */
+function prCatchUp(){   // while you were away every market kept running in real time, up to the next London open
+  const gone=Math.max(0,(Date.now()-(PRS.wall||Date.now()))/1000); if (gone<60) return [];
+  const moved=[];
+  for (const s of PR_SYMS){ const st=PRS.pos[s], T0=st.T||PRS.T; if (!(T0>0)) continue;
+    if (sessAt(T0).s!=='off') continue;   // already in London: it waits for you
+    const T1=Math.min(T0+gone, nextLondonOpen(T0)); if (T1<=T0) continue;
+    if (PRD[s]) prWalkSym(s, T0, Math.min(T1, PRD[s].t[PRD[s].n-1]+60));
+    st.T = PRD[s] ? Math.min(T1, PRD[s].t[PRD[s].n-1]+60) : T1; moved.push(s); }
+  PRS.wall=Date.now(); return moved; }
 async function startPractice(){
   if (PR.on) return stopPractice();
   if (REPLAY.on) stopReplay(); if (STUDY.open) closeStudy(); if (JR.open) closeJournal(); if (READING) closeReading(true);
@@ -3016,7 +3073,8 @@ async function startPractice(){
   const others=PR_SYMS.filter(s=>s!==sym && (PRS.pos[s].positions.length||PRS.pos[s].orders.length));
   if (others.length){ busy(true,'Open trades on '+others.map(nameOf).join(', ')); try{ await Promise.all(others.map(s=>prFetch(s,true))); }catch(e){ console.error(e); } finally{ busy(false); } }
   if (DATA!==D){ DATA=null; setData(D); }
-  PR.T=Math.max(prStartT(), Math.min(PRS.T||prStartT(), DATA.t[DATA.n-1]+60)); PR.tf=PRS.tf||60; PR.htf=PRS.htf|| (PR.tf>=60? PR.tf : 240); PR.ended = PR.T>=DATA.t[DATA.n-1]+60;
+  const moved=prCatchUp();
+  PR.T=Math.max(prStartT(), Math.min(PRS.pos[sym].T||PRS.T||prStartT(), DATA.t[DATA.n-1]+60)); PR.tf=PRS.tf||60; PR.htf=PRS.htf|| (PR.tf>=60? PR.tf : 240); PR.ended = PR.T>=DATA.t[DATA.n-1]+60;
   PR.on=true; PR.k=-1; PR.disp=null; document.body.classList.add('practice'); main.read=null; main.hl=null;
   prEvict(sym); PR.posKey=''; PR.rrKey=''; prSLload(); setTimeout(prPrefetch, 4000);
   if (innerWidth<820 || innerHeight<520){ $('#prExit').textContent='Exit'; $('#prSkip').textContent='→ London'; $('#prLogBtn').textContent='Log'; }
@@ -3024,10 +3082,9 @@ async function startPractice(){
   if (innerWidth<820 && innerHeight>innerWidth && !$('#prPanel').classList.contains('min')) $('#prMin').onclick();
   $('#btnPractice').classList.add('on'); prRenderTfs(); prBuild('tf'); prPanel(); prPlay(false);
   PR.last=performance.now(); clearInterval(PR.timer); PR.timer=setInterval(prTick, 100);
-  if (!PR.ended) prPlay(true);
-  toast('Practice · '+nameOf(sym)+' · '+fmtUK(PR.T));
+  toast((moved.length? 'Markets ran while you were away · ' : 'Practice · ')+nameOf(sym)+' · '+fmtUK(PR.T)+' · press ▶ to run');
 }
-function stopPractice(){ if (!PR.on) return; prPlay(false); prSave(true); clearInterval(PR.timer); PR.on=false; document.body.classList.remove('practice','prLive','prMin');
+function stopPractice(){ if (!PR.on) return; prPlay(false); PRS.pos[DATA.symbol].T=PR.T; prSave(true); clearInterval(PR.timer); PR.on=false; document.body.classList.remove('practice','prLive','prMin');
   $('#btnPractice').classList.remove('on'); $('#prSpeeds').hidden=true; $('#prLog').hidden=true; for (const s of Object.keys(PRD)) if (PRD[s]!==DATA) delete PRD[s];
   main.read = i => { if(!DATA) return 0; const t=agg(curHTF).t[i]; return READ.has(rkey(t,1)) ? 1 : READ.has(rkey(t,-1)) ? -1 : 0; };
   if (PR_TFS.includes(PR.tf) && PR.tf>=60) curHTF=PR.tf; renderTF(); loadMain(PR.T); }
@@ -3036,10 +3093,11 @@ $('#btnPractice').onclick=()=>{ $('#btnPractice').blur(); startPractice(); };
 $('#prPausedHint').onclick=()=>{ if (!PR.ended) prPlay(true); };
 $('#prPlay').onclick=()=>{ $('#prPlay').blur(); if (PR.ended) return toast('End of data reached'); prPlay(); };
 $('#prStep').onclick=()=>{ $('#prStep').blur(); prStepCandle(); };
+document.querySelectorAll('#prNx [data-nx]').forEach(b=> b.onclick=()=>{ b.blur(); prStepCandle(+b.dataset.nx); });
 $('#prSkip').onclick=()=>{ $('#prSkip').blur(); prSkipLondon(); };
 $('#prSpeedBtn').onclick=()=>{ $('#prSpeedBtn').blur(); prSpeedsPanel(); };
 $('#prLogBtn').onclick=()=>{ $('#prLogBtn').blur(); if ($('#prLog').hidden) prLogOpen(); else $('#prLog').hidden=true; };
-$('#prExit').onclick=()=>{ $('#prExit').blur(); stopPractice(); };
+$('#prExit').onclick=()=>{ $('#prExit').blur(); if (PR.live) stopLive(); else stopPractice(); };
 $('#prBuy').onclick=()=>prOpen(1); $('#prSell').onclick=()=>prOpen(-1);
 ['#prLots','#prTP'].forEach(s=> $(s).addEventListener('input',()=>prPanel(true)));
 $('#prSL').addEventListener('input',()=>{ const v=+$('#prSL').value; if (v>=0 && DATA) PRS.slp[DATA.symbol]=v; prPanel(true); prSave(); });
@@ -3055,6 +3113,111 @@ document.addEventListener('keydown',e=>{
   if (e.key==='ArrowRight' && !PR.playing){ e.preventDefault(); e.stopImmediatePropagation(); prStepCandle(); return; }
   if (['n','p','c','s','j','x','k','i','o','b','arrowleft','arrowright'].includes(k)){ e.stopImmediatePropagation(); e.preventDefault(); }
 }, true);
+
+/* =====================================================================
+   LIVE — real market prices from Twelve Data (your own free API key).
+   Charts: 15-minute history (~7 weeks) + 1-minute history (~3.5 days),
+   then every live tick updates the forming candle. Same chart tools,
+   same demo account and rules, but on the real price right now.
+   ===================================================================== */
+var LIVE = { on:false, key:'', ws:null, q:{}, data:{}, poll:null, hb:null, status:'', lastTick:0, saved:null, tries:0 };
+const LV_SYM = {EURUSD:'EUR/USD', GBPUSD:'GBP/USD', XAUUSD:'XAU/USD', USDJPY:'USD/JPY', AUDUSD:'AUD/USD', USDCAD:'USD/CAD'};
+const LV_FROM = Object.fromEntries(Object.entries(LV_SYM).map(([a,b])=>[b,a]));
+function lvBarT(utc){ const f=dstFlags(Math.floor(utc/86400)); return utc + (f.us? 3 : 2)*3600; }   // UTC → chart time (New York + 7h)
+function lvKey(){ try{ return localStorage.getItem('wicklab.tdkey')||''; }catch(e){ return ''; } }
+function lvStatus(t, bad){ LIVE.status=t; const el=$('#lvStatus'); if (el){ el.textContent=t; el.className = bad? 'bad' : ''; } }
+async function lvSeries(sym, interval, size, again){
+  const u='https://api.twelvedata.com/time_series?symbol='+encodeURIComponent(LV_SYM[sym])+'&interval='+interval+'&outputsize='+size+'&timezone=UTC&order=ASC&apikey='+encodeURIComponent(LIVE.key);
+  const r=await fetch(u); const j=await r.json();
+  if (j.status!=='ok'){ if (!again && j.code===429){ lvStatus('Free plan: 8 requests a minute. Loading again in a minute…', true); busy(true, 'Free plan limit · waiting 1 minute'); await new Promise(r=>setTimeout(r,61000)); return lvSeries(sym, interval, size, true); } throw new Error(j.message||('Twelve Data said '+j.code)); }
+  return j.values.map(v=>({ t: lvBarT(Date.parse(v.datetime.replace(' ','T')+'Z')/1000), o:+v.open, h:+v.high, l:+v.low, c:+v.close }));
+}
+function lvMake(sym, bars){ const cap=bars.length+2000, mk=()=>new Float64Array(cap);
+  const D={symbol:sym, base:1, n:0, cap, T:mk(), O:mk(), H:mk(), L:mk(), C:mk(), v:null, cache:{}, demo:false, live:true, source:'Twelve Data live'};
+  for (const b of bars){ D.T[D.n]=b.t; D.O[D.n]=b.o; D.H[D.n]=b.h; D.L[D.n]=b.l; D.C[D.n]=b.c; D.n++; }
+  lvView(D); return D; }
+function lvView(D){ D.t=D.T.subarray(0,D.n); D.o=D.O.subarray(0,D.n); D.h=D.H.subarray(0,D.n); D.l=D.L.subarray(0,D.n); D.c=D.C.subarray(0,D.n); D.cache={}; }
+function lvGrow(D){ if (D.n<D.cap) return; const cap=D.cap*2; for (const k of ['T','O','H','L','C']){ const a=new Float64Array(cap); a.set(D[k]); D[k]=a; } D.cap=cap; }
+async function lvLoad(sym){
+  if (LIVE.data[sym]) return LIVE.data[sym];
+  busy(true, nameOf(sym)+' · live'); busyProgress(0.2);
+  try{
+    const m15=await lvSeries(sym,'15min',5000); busyProgress(0.6);
+    const m1=await lvSeries(sym,'1min',5000); busyProgress(0.95);
+    const first=m1.length? m1[0].t : Infinity, bars=m15.filter(b=>b.t<first).concat(m1);
+    const D=lvMake(sym, bars); LIVE.data[sym]=D;
+    if (LIVE.q[sym]==null && D.n) LIVE.q[sym]=D.c[D.n-1];
+    return D;
+  } finally { busy(false); }
+}
+function lvTick(sym, price, utc){
+  if (!(price>0)) return; LIVE.q[sym]=price; LIVE.lastTick=Date.now();
+  const D=LIVE.data[sym];
+  if (D){ const bt=lvBarT(utc), m=Math.floor(bt/60)*60, L=D.n-1;
+    if (L>=0 && m<D.T[L]) {}                                  // late tick for an older minute: price only
+    else if (L>=0 && m===D.T[L]){ if (price>D.H[L]) D.H[L]=price; if (price<D.L[L]) D.L[L]=price; D.C[L]=price; D.cache={}; }
+    else { lvGrow(D); D.T[D.n]=m; D.O[D.n]=D.n? D.C[D.n-1] : price; D.H[D.n]=Math.max(price, D.O[D.n]); D.L[D.n]=Math.min(price, D.O[D.n]); D.C[D.n]=price; D.n++; lvView(D); } }
+  lvCheck(sym, price);
+  if (PR.on && PR.live && DATA && DATA.symbol===sym){ PR.T = D ? D.T[D.n-1]+60 : lvBarT(utc); PR.Tnow=lvBarT(utc); prBuild(true); }
+}
+function lvCheck(sym, bid){   // stops, targets and pending orders on every real tick
+  if (!PRS || !PRS.pos[sym]) return; const st=PRS.pos[sym], ask=bid+spreadOf(sym); let changed=false;
+  for (const o of [...st.orders]){ const hit = o.dir>0 ? (o.kind==='limit'? ask<=o.price : ask>=o.price) : (o.kind==='limit'? bid>=o.price : bid<=o.price);
+    if (hit){ st.orders=st.orders.filter(x=>x!==o); st.positions.push(prPos(sym,{id:o.id, dir:o.dir, entry:o.dir>0?ask:bid, t:PR.T, kind:o.kind}, o)); PRS.account.opened++; toast(nameOf(sym)+' · '+(o.dir>0?'buy ':'sell ')+o.kind+' filled'); changed=true; } }
+  for (const p of [...st.positions]){ const ex = p.dir>0 ? bid : ask;
+    if (p.sl && (ex-p.sl)*p.dir<=0){ prClose(sym,p,p.sl,'sl'); changed=true; }
+    else if (p.tp && (ex-p.tp)*p.dir>=0){ prClose(sym,p,p.tp,'tp'); changed=true; } }
+  if (changed){ PR.posKey=''; prSave(true); prRenderSyms(); }
+}
+function lvConnect(){
+  try{ if (LIVE.ws) LIVE.ws.close(); }catch(e){}
+  clearInterval(LIVE.hb); clearInterval(LIVE.poll);
+  let ws; try{ ws=new WebSocket('wss://ws.twelvedata.com/v1/quotes/price?apikey='+encodeURIComponent(LIVE.key)); }catch(e){ return lvPoll(); }
+  LIVE.ws=ws; lvStatus('Connecting…');
+  ws.onopen=()=>{ ws.send(JSON.stringify({action:'subscribe', params:{symbols:Object.values(LV_SYM).join(',')}})); LIVE.hb=setInterval(()=>{ try{ ws.send(JSON.stringify({action:'heartbeat'})); }catch(e){} }, 10000); };
+  ws.onmessage=e=>{ let d; try{ d=JSON.parse(e.data); }catch(x){ return; }
+    if (d.event==='price'){ const s=LV_FROM[d.symbol]; if (s){ lvTick(s, +d.price, d.timestamp||Date.now()/1000); lvStatus('Live'); } }
+    else if (d.event==='subscribe-status'){ if (d.status==='ok' && (!d.fails || !d.fails.length)) lvStatus('Live'); else { lvStatus('Live feed refused some pairs: checking prices every 20s', true); lvPoll(); } } };
+  ws.onclose=()=>{ clearInterval(LIVE.hb); if (LIVE.on){ LIVE.tries++; lvStatus('Reconnecting…', true); if (LIVE.tries>3) lvPoll(); else setTimeout(lvConnect, 3000); } };
+  ws.onerror=()=>{};
+}
+function lvPoll(){   // fallback: the pair on screen every 20 s (fits the free 800 checks a day for a London session)
+  clearInterval(LIVE.poll); const go=async()=>{ if (!LIVE.on || !DATA) return; const sym=DATA.symbol;
+    try{ const r=await fetch('https://api.twelvedata.com/price?symbol='+encodeURIComponent(LV_SYM[sym])+'&apikey='+encodeURIComponent(LIVE.key)); const j=await r.json(); if (j.price) { lvTick(sym, +j.price, Date.now()/1000); lvStatus('Prices every 20s'); } else lvStatus(j.message||'No price', true); }catch(e){ lvStatus('Offline', true); } };
+  go(); LIVE.poll=setInterval(go, 20000); }
+function lvAsk(){ return new Promise(res=>{ const box=$('#lvKeyBox'); box.hidden=false; const inp=$('#lvKeyIn'); inp.value=''; inp.focus();
+  $('#lvKeyOk').onclick=async()=>{ const k=inp.value.trim(); if (k.length<16){ $('#lvKeyMsg').textContent='That does not look like a Twelve Data key.'; return; }
+    $('#lvKeyMsg').textContent='Checking…'; try{ const r=await fetch('https://api.twelvedata.com/price?symbol=EUR/USD&apikey='+encodeURIComponent(k)); const j=await r.json(); if (!j.price) throw new Error(j.message||'refused'); }catch(e){ $('#lvKeyMsg').textContent='Twelve Data did not accept it: '+e.message; return; }
+    try{ localStorage.setItem('wicklab.tdkey', k); }catch(e){} box.hidden=true; res(k); };
+  $('#lvKeyNo').onclick=()=>{ box.hidden=true; res(''); }; }); }
+async function startLive(){
+  if (LIVE.on) return stopLive();
+  try{ await fetch('https://api.twelvedata.com/time?apikey=demo',{cache:'no-store'}); }catch(e){ toast('Live prices cannot load in this copy of Wick Lab. Open the web version to trade live.'); $('#lvBlocked').hidden=false; return; }
+  if (PR.on) stopPractice();
+  LIVE.key=lvKey() || await lvAsk(); if (!LIVE.key) return;
+  LIVE.saved={PRS, PRT, PRK}; PRK={s:'wicklab.live', t:'wicklab.livetrades', doc:'live/main', col:'livetrades'}; PRS=null; PRT=[];
+  await prLoad(); prtLoad(); PRS.opts.autoSkip=false;
+  const sym = LV_SYM[PRS.sym] ? PRS.sym : 'EURUSD';
+  let D; try{ D=await lvLoad(sym); }catch(e){ toast('Could not load live '+nameOf(sym)+': '+e.message); PRS=LIVE.saved.PRS; PRT=LIVE.saved.PRT; PRK=LIVE.saved.PRK; return; }
+  LIVE.on=true; LIVE.tries=0; PR.live=true; DATA=null; setData(D);
+  PR.T=D.T[D.n-1]+60; PR.tf=[1,5,15,60,240].includes(PRS.tf)? PRS.tf : 5; PR.htf=PR.tf>=60? PR.tf : 60; PR.ended=false;
+  PR.on=true; PR.k=-1; PR.disp=null; document.body.classList.add('practice','live'); main.read=null; main.hl=null; prPlay(false); document.body.classList.remove('prPaused');
+  PR.posKey=''; PR.rrKey=''; PR.gateKey=''; prSLload(); $('#btnLive').classList.add('on'); $('#prPanel .prHead b').textContent='Live demo account'; $('#prExit').textContent='Exit live';
+  prRenderTfs(); prBuild('tf'); prPanel(); clearInterval(PR.timer); PR.timer=setInterval(()=>{ if (PR.on && PR.live) prPanel(true); }, 1000);
+  lvConnect(); toast('Live · '+nameOf(sym));
+}
+async function liveSwitch(sym){
+  if (!PR.live || (DATA && DATA.symbol===sym)) return; if (PR.busy) return; PR.busy=true; prRenderSyms(sym);
+  try{ const D=await lvLoad(sym); DATA=null; setData(D); PRS.sym=sym; PR.T=D.T[D.n-1]+60; PR.k=-1; PR.disp=null; PR.posKey=''; PR.rrKey=''; main.read=null; main.hl=null; prSLload(); prRenderSyms(); prBuild('tf'); prPanel(); prSave(true); }
+  catch(e){ toast('Could not load live '+nameOf(sym)+': '+e.message); prRenderSyms(); }
+  finally{ PR.busy=false; }
+}
+function stopLive(){ if (!LIVE.on) return; LIVE.on=false; try{ LIVE.ws && LIVE.ws.close(); }catch(e){} clearInterval(LIVE.hb); clearInterval(LIVE.poll); clearInterval(PR.timer);
+  prSave(true); PR.on=false; PR.live=false; document.body.classList.remove('practice','live','prLive','prMin'); $('#btnLive').classList.remove('on'); $('#prPanel .prHead b').textContent='Demo account'; $('#prExit').textContent= innerWidth<820||innerHeight<520 ? 'Exit' : 'Exit practice';
+  $('#prSpeeds').hidden=true; $('#prLog').hidden=true; PRS=LIVE.saved.PRS; PRT=LIVE.saved.PRT; PRK=LIVE.saved.PRK; LIVE.data={};
+  if (typeof loadBuiltin==='function') loadBuiltin(BUILTIN['EURUSD']? 'EURUSD' : READY[0]); }
+$('#btnLive').onclick=()=>{ $('#btnLive').blur(); startLive(); };
+$('#lvChangeKey').onclick=async()=>{ const k=await lvAsk(); if (k){ LIVE.key=k; if (LIVE.on) lvConnect(); } };
 
 $('#rotOk').onclick=()=>{ document.body.classList.add('rotOk'); try{ sessionStorage.setItem('wicklab.rotOk','1'); }catch(e){} };
 try{ if (sessionStorage.getItem('wicklab.rotOk')) document.body.classList.add('rotOk'); }catch(e){}
